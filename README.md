@@ -36,8 +36,12 @@ Installer belum memakai sertifikat penerbit, jadi Windows SmartScreen bisa menam
 ## Alat dokumen
 <img src="docs/docs.png" width="300" alt="Tab Dokumen">
 
-Gabung, pisah, putar, hapus dan urutkan halaman, gambar ke PDF, stempel tanda tangan, tanda tangan digital, Office ke PDF, kompres, dan pindai. Berkas diproses di PC Anda dan berkas asli tidak ditimpa.
+Gabung, pisah, putar, hapus dan urutkan halaman, gambar ke PDF, PDF ke JPG, stempel tanda tangan, tanda tangan digital, Office ke PDF, kompres, dan pindai. Berkas diproses di PC Anda dan berkas asli tidak ditimpa.
 
+### Folder hasil
+Semua hasil dikumpulkan di folder `Results`, dengan subfolder per alat. Pilih lokasinya lewat kartu **Folder hasil**; tombol **Pindahkan** memindahkan folder beserta hasil di dalamnya. Tombol ikon folder di samping Proses membuka `Results`.
+
+- PDF ke JPG: PDF lebih dari satu halaman mendapat folder sendiri.
 - Office ke PDF memerlukan Microsoft Office, LibreOffice, atau WPS (yang teruji baru Microsoft Office).
 - Tanda tangan digital memakai sertifikat buatan sendiri, untuk pemakaian pribadi; pembaca PDF tidak otomatis mempercayainya.
 - Kompres mode maksimal membuat teks tidak bisa diseleksi.
@@ -46,6 +50,6 @@ Gabung, pisah, putar, hapus dan urutkan halaman, gambar ke PDF, stempel tanda ta
 Buka Pengaturan lalu Cek Pembaruan. Mulai v1.1.4, update bisa diunduh dan dipasang dari dalam app, dan diperiksa dengan tanda tangan Ed25519 sebelum dipasang. Pengguna v1.1.3 ke bawah perlu memasang v1.1.4 secara manual sekali.
 
 ## Data
-Data tersimpan di `%APPDATA%\KinaProData`. Fitur seperti cuaca, kurs, kalender daring, dan cek pembaruan memerlukan internet.
+Data tersimpan di `%APPDATA%\KinaProData`. **Ekspor semua data** bisa menyertakan folder `Results` (menjadi `.zip`); saat impor, Anda memilih tempat menaruhnya. Cadangan harian otomatis belum mencakup `Results`. Fitur seperti cuaca, kurs, kalender daring, dan cek pembaruan memerlukan internet.
 
 Kode sumber tidak dipublikasikan di repositori ini.
