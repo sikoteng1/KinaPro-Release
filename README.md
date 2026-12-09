@@ -12,7 +12,7 @@ Installer belum memakai sertifikat penerbit, jadi Windows SmartScreen bisa menam
 
 ## Cara pakai
 - Klik maskot untuk membuka panel. Pintasan: `Ctrl+Alt+P`.
-- Pindah halaman dengan tombol panah di bawah panel.
+- Pindah halaman dengan tombol panah di bawah panel, atau klik titik halaman. Arahkan kursor ke titik untuk melihat ikon dan nama halamannya.
 - Seret PDF, gambar, atau berkas Office ke maskot untuk membukanya di tab Dokumen.
 
 ## Fitur
@@ -23,11 +23,11 @@ Installer belum memakai sertifikat penerbit, jadi Windows SmartScreen bisa menam
 | Fokus | Timer fokus dan suara latar |
 | Aktivitas | Tugas, proyek, tugas berulang, pengingat |
 | Catatan | Catatan singkat, ekspor txt |
-| Kalkulator | Hitung biasa dan kurs mata uang |
+| Kalkulator | Hitung biasa dan kurs mata uang; panel angka bisa diperbesar |
 | Kalender | Acara dan impor `.ics` |
 | Rak gambar | Simpan gambar sementara |
 | Sistem | Cuaca, peringatan disk, RAM, dan kesehatan disk |
-| Dokumen | Alat PDF (di bawah) |
+| Dokumen | Alat PDF, gambar, dan Office (di bawah) |
 | Customize | Warna, karakter, ukuran, kecepatan animasi |
 | Pengaturan | Pembaruan, cadangan data, jembatan AI (Claude Code, Antigravity) |
 
@@ -37,6 +37,8 @@ Installer belum memakai sertifikat penerbit, jadi Windows SmartScreen bisa menam
 <img src="docs/docs.png" width="300" alt="Tab Dokumen">
 
 Gabung, pisah, putar, hapus dan urutkan halaman, gambar ke PDF, PDF ke JPG, stempel tanda tangan, tanda tangan digital, Office ke PDF, kompres, dan pindai. Berkas diproses di PC Anda dan berkas asli tidak ditimpa.
+
+Kapsul **PDF / IMG / OFFC** di samping judul memilah alat menurut jenis berkas: PDF berisi semua alat PDF, IMG berisi gambar ke PDF, PDF ke JPG, dan pindai, OFFC berisi Office ke PDF. Mode terakhir diingat, dan berkas yang diseret ke maskot memindahkan kapsul ke mode yang cocok. Arahkan kursor ke sebuah alat untuk melihat keterangan singkatnya.
 
 ### Folder hasil
 Semua hasil dikumpulkan di folder `Results`, dengan subfolder per alat. Pilih lokasinya lewat kartu **Folder hasil**; tombol **Pindahkan** memindahkan folder beserta hasil di dalamnya. Tombol ikon folder di samping Proses membuka `Results`.
@@ -48,6 +50,8 @@ Semua hasil dikumpulkan di folder `Results`, dengan subfolder per alat. Pilih lo
 
 ## Pembaruan
 Buka Pengaturan lalu Cek Pembaruan. Mulai v1.1.4, update bisa diunduh dan dipasang dari dalam app, dan diperiksa dengan tanda tangan Ed25519 sebelum dipasang. Pengguna v1.1.3 ke bawah perlu memasang v1.1.4 secara manual sekali.
+
+Selama mengunduh, tombol terisi sesuai persen dan cincin biru di badan maskot ikut terisi. Mulai update dari v1.1.6, maskot berkemas ke kardus sebelum dipasang, lalu jendela progres kecil muncul selama Kina Pro tertutup. Setelah dibuka lagi, maskot keluar dari kardus: badge hijau bila berhasil, merah bila versi tidak berubah.
 
 ## Data
 Data tersimpan di `%APPDATA%\KinaProData`. **Ekspor semua data** bisa menyertakan folder `Results` (menjadi `.zip`); saat impor, Anda memilih tempat menaruhnya. Cadangan harian otomatis belum mencakup `Results`. Fitur seperti cuaca, kurs, kalender daring, dan cek pembaruan memerlukan internet.
