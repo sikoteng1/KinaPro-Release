@@ -50,6 +50,9 @@ Semua hasil dikumpulkan di folder `Results`, dengan subfolder per alat. Pilih lo
 - Office ke PDF memerlukan Microsoft Office, LibreOffice, atau WPS (yang teruji baru Microsoft Office).
 - Tanda tangan digital memakai sertifikat buatan sendiri, untuk pemakaian pribadi; pembaca PDF tidak otomatis mempercayainya.
 - Kompres mode maksimal membuat teks tidak bisa diseleksi.
+- Gambar ke PDF "Sesuai gambar" memakai ukuran asli gambar menurut DPI-nya, paling besar seukuran A4.
+- Stempel dan tanda tangan digital tetap tegak di halaman PDF yang diputar.
+- Berkas yang dilepas ke maskot saat Kina sedang memproses akan menunggu, lalu masuk setelah selesai.
 
 ## Pembaruan
 Buka Pengaturan lalu Cek Pembaruan. Mulai v1.1.4, update bisa diunduh dan dipasang dari dalam app, dan diperiksa dengan tanda tangan Ed25519 sebelum dipasang. Pengguna v1.1.3 ke bawah perlu memasang v1.1.4 secara manual sekali.
