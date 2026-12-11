@@ -40,6 +40,8 @@ Gabung, pisah, putar, hapus dan urutkan halaman, gambar ke PDF, PDF ke JPG, stem
 
 Kapsul **PDF / IMG / OFFC** di samping judul memilah alat menurut jenis berkas: PDF berisi semua alat PDF, IMG berisi gambar ke PDF, PDF ke JPG, dan SCAN, OFFC berisi Office ke PDF. Mode terakhir diingat, dan berkas yang diseret ke maskot memindahkan kapsul ke mode yang cocok. Arahkan kursor ke sebuah alat untuk melihat keterangan singkatnya.
 
+Mulai v1.2.3, setelah sebuah pekerjaan selesai maskot mengeluarkan berkas hasilnya sesuai jenis dan jumlah (PDF atau JPG), dan saat memindai visornya menampilkan garis pindai serta nomor halaman.
+
 ### SCAN
 Pilih **SCAN**, atur **Simpan sebagai** (PDF satu berkas atau JPG per halaman), lalu tekan **Scan**. Setelah halaman 1, Kina bertanya sekali: **Selesai & simpan** atau **Scan halaman 2**. Halaman berikutnya cukup lewat bar kecil di panel, yang juga punya **Ulangi halaman terakhir** dan **Batalkan semua** (keduanya minta konfirmasi). Selama scan, alat lain dikunci, tetapi warna dan resolusi tetap bisa diubah. Halaman PDF seukuran kertas yang dipindai, tanpa margin (mulai v1.1.8). Hasil PDF langsung dibuka di aplikasi bawaan; hasil JPG membuka foldernya. Tersedia mulai v1.1.7.
 
