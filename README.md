@@ -43,7 +43,7 @@ Kapsul **PDF / IMG / OFFC** di samping judul memilah alat menurut jenis berkas: 
 ### SCAN
 Pilih **SCAN**, atur **Simpan sebagai** (PDF satu berkas atau JPG per halaman), lalu tekan **Scan**. Setelah halaman 1, Kina bertanya sekali: **Selesai & simpan** atau **Scan halaman 2**. Halaman berikutnya cukup lewat bar kecil di panel, yang juga punya **Ulangi halaman terakhir** dan **Batalkan semua** (keduanya minta konfirmasi). Selama scan, alat lain dikunci, tetapi warna dan resolusi tetap bisa diubah. Halaman PDF seukuran kertas yang dipindai, tanpa margin (mulai v1.1.8). Hasil PDF langsung dibuka di aplikasi bawaan; hasil JPG membuka foldernya. Tersedia mulai v1.1.7.
 
-Bila scanner punya flatbed dan feeder, muncul pilihan **Sumber kertas** (mulai v1.2.0). Dengan **Feeder**, tombol **Scan semua lembar** menarik seluruh tumpukan sekali tekan, lalu pilih **Selesai & simpan** atau **Scan tumpukan lagi** (maksimal 100 halaman per berkas). Pilihan Warna dan Resolusi baru diterapkan ke scanner mulai v1.2.0.
+Bila scanner punya flatbed dan feeder, muncul pilihan **Sumber kertas** (mulai v1.2.0). Dengan **Feeder**, tombol **Scan semua lembar** menarik seluruh tumpukan sekali tekan, lalu pilih **Selesai & simpan** atau **Scan tumpukan lagi** (maksimal 100 halaman per berkas). Pilihan Warna dan Resolusi baru diterapkan ke scanner mulai v1.2.0. Versi 1.2.0 gagal scan pada scanner yang mengirim gambar BMP (misalnya Brother); gunakan v1.2.1 atau lebih baru.
 
 ### Folder hasil
 Semua hasil dikumpulkan di folder `Results`, dengan subfolder per alat. Pilih lokasinya lewat kartu **Folder hasil**; tombol **Pindahkan** memindahkan folder beserta hasil di dalamnya. Tombol ikon folder di samping Proses membuka `Results`.
@@ -62,6 +62,8 @@ Buka Pengaturan lalu Cek Pembaruan. Mulai v1.1.4, update bisa diunduh dan dipasa
 Selama mengunduh, tombol terisi sesuai persen dan cincin biru di badan maskot ikut terisi. Mulai update dari v1.1.6, maskot berkemas ke kardus sebelum dipasang, lalu jendela progres kecil muncul selama Kina Pro tertutup. Setelah dibuka lagi, maskot keluar dari kardus: badge hijau bila berhasil, merah bila versi tidak berubah.
 
 ## Data
+Centang **Buka otomatis saat Windows menyala** di Pengaturan mengatur apakah Kina Pro ikut terbuka; mulai v1.2.1 centang itu juga mengikuti Startup apps di Task Manager.
+
 Data tersimpan di `%APPDATA%\KinaProData`. **Ekspor semua data** bisa menyertakan folder `Results` (menjadi `.zip`); saat impor, Anda memilih tempat menaruhnya. Cadangan harian otomatis belum mencakup `Results`. Fitur seperti cuaca, kurs, kalender daring, dan cek pembaruan memerlukan internet.
 
 Kode sumber tidak dipublikasikan di repositori ini.
