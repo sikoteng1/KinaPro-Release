@@ -43,6 +43,8 @@ Kapsul **PDF / IMG / OFFC** di samping judul memilah alat menurut jenis berkas: 
 ### SCAN
 Pilih **SCAN**, atur **Simpan sebagai** (PDF satu berkas atau JPG per halaman), lalu tekan **Scan**. Setelah halaman 1, Kina bertanya sekali: **Selesai & simpan** atau **Scan halaman 2**. Halaman berikutnya cukup lewat bar kecil di panel, yang juga punya **Ulangi halaman terakhir** dan **Batalkan semua** (keduanya minta konfirmasi). Selama scan, alat lain dikunci, tetapi warna dan resolusi tetap bisa diubah. Halaman PDF seukuran kertas yang dipindai, tanpa margin (mulai v1.1.8). Hasil PDF langsung dibuka di aplikasi bawaan; hasil JPG membuka foldernya. Tersedia mulai v1.1.7.
 
+Bila scanner punya flatbed dan feeder, muncul pilihan **Sumber kertas** (mulai v1.2.0). Dengan **Feeder**, tombol **Scan semua lembar** menarik seluruh tumpukan sekali tekan, lalu pilih **Selesai & simpan** atau **Scan tumpukan lagi** (maksimal 100 halaman per berkas). Pilihan Warna dan Resolusi baru diterapkan ke scanner mulai v1.2.0.
+
 ### Folder hasil
 Semua hasil dikumpulkan di folder `Results`, dengan subfolder per alat. Pilih lokasinya lewat kartu **Folder hasil**; tombol **Pindahkan** memindahkan folder beserta hasil di dalamnya. Tombol ikon folder di samping Proses membuka `Results`.
 
