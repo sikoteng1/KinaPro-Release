@@ -59,7 +59,7 @@ Semua hasil dikumpulkan di folder `Results`, dengan subfolder per alat. Pilih lo
 ## Pembaruan
 Buka Pengaturan lalu Cek Pembaruan. Mulai v1.1.4, update bisa diunduh dan dipasang dari dalam app, dan diperiksa dengan tanda tangan Ed25519 sebelum dipasang. Pengguna v1.1.3 ke bawah perlu memasang v1.1.4 secara manual sekali.
 
-Selama mengunduh, tombol terisi sesuai persen dan cincin biru di badan maskot ikut terisi. Mulai update dari v1.1.6, maskot berkemas ke kardus sebelum dipasang, lalu jendela progres kecil muncul selama Kina Pro tertutup. Setelah dibuka lagi, maskot keluar dari kardus: badge hijau bila berhasil, merah bila versi tidak berubah.
+Selama mengunduh, tombol terisi sesuai persen dan cincin biru di badan maskot ikut terisi. Mulai v1.2.2, kartu Pembaruan juga menampilkan ukuran terunduh, kecepatan, dan sisa waktu (dengan peringatan bila jaringan lambat), dan installer sisa update lama di folder Temp dihapus otomatis. Mulai update dari v1.1.6, maskot berkemas ke kardus sebelum dipasang, lalu jendela progres kecil muncul selama Kina Pro tertutup. Setelah dibuka lagi, maskot keluar dari kardus: badge hijau bila berhasil, merah bila versi tidak berubah.
 
 ## Data
 Centang **Buka otomatis saat Windows menyala** di Pengaturan mengatur apakah Kina Pro ikut terbuka; mulai v1.2.1 centang itu juga mengikuti Startup apps di Task Manager.
