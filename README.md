@@ -66,6 +66,8 @@ Selama mengunduh, tombol terisi sesuai persen dan cincin biru di badan maskot ik
 ## Data
 Centang **Buka otomatis saat Windows menyala** di Pengaturan mengatur apakah Kina Pro ikut terbuka; mulai v1.2.1 centang itu juga mengikuti Startup apps di Task Manager.
 
+Mulai v1.2.4 ada pilihan **Mode hemat RAM** di Pengaturan, bagian Umum: Kina berjalan tanpa GPU sehingga memakai RAM lebih sedikit, dan panel terbuka tanpa animasi liquid. Berlaku setelah aplikasi dibuka ulang dan mati secara bawaan.
+
 Data tersimpan di `%APPDATA%\KinaProData`. **Ekspor semua data** bisa menyertakan folder `Results` (menjadi `.zip`); saat impor, Anda memilih tempat menaruhnya. Cadangan harian otomatis belum mencakup `Results`. Fitur seperti cuaca, kurs, kalender daring, dan cek pembaruan memerlukan internet.
 
 Kode sumber tidak dipublikasikan di repositori ini.
