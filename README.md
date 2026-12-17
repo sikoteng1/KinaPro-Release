@@ -40,6 +40,8 @@ Gabung, pisah, putar, hapus dan urutkan halaman, gambar ke PDF, PDF ke JPG, stem
 
 Kapsul **PDF / IMG / OFFC** di samping judul memilah alat menurut jenis berkas: PDF berisi semua alat PDF, IMG berisi gambar ke PDF, PDF ke JPG, dan SCAN, OFFC berisi Office ke PDF. Mode terakhir diingat, dan berkas yang diseret ke maskot memindahkan kapsul ke mode yang cocok. Arahkan kursor ke sebuah alat untuk melihat keterangan singkatnya.
 
+Mulai v1.2.5, mode IMG punya **Kompres gambar**, **Edit gambar** (ubah ukuran, putar, balik, potong dengan rasio atau kotak tarik), dan **Ubah format** antar JPG, PNG, WEBP, HEIC, TIFF, BMP, dan GIF; Gambar ke PDF menerima semua format foto. HEIC sebagai hasil butuh ekstensi HEIF dan HEVC dari Microsoft Store. Mode PDF mendapat **Nomor hal.**, **Watermark** (teks atau gambar), **Hitamkan** (halaman bertanda dijadikan gambar sehingga tulisan di bawah kotak hitam benar-benar hilang), **Kunci PDF** (AES-256), dan **Buka kunci** (memakai [qpdf](https://github.com/qpdf/qpdf), Apache-2.0).
+
 Mulai v1.2.3, setelah sebuah pekerjaan selesai maskot mengeluarkan berkas hasilnya sesuai jenis dan jumlah (PDF atau JPG), dan saat memindai visornya menampilkan garis pindai serta nomor halaman.
 
 ### SCAN
@@ -65,6 +67,8 @@ Selama mengunduh, tombol terisi sesuai persen dan cincin biru di badan maskot ik
 
 ## Data
 Centang **Buka otomatis saat Windows menyala** di Pengaturan mengatur apakah Kina Pro ikut terbuka; mulai v1.2.1 centang itu juga mengikuti Startup apps di Task Manager.
+
+Mulai v1.2.5 SCAN mengingat scanner terakhir dan langsung memilihnya saat Kina dibuka selama masih terhubung; memilih lanjut ke halaman berikutnya tidak lagi langsung memindai, dan **Ulangi halaman terakhir** menjadi **Hapus halaman terakhir**.
 
 Mulai v1.2.4 ada pilihan **Mode hemat RAM** di Pengaturan, bagian Umum: Kina berjalan tanpa GPU sehingga memakai RAM lebih sedikit, dan panel terbuka tanpa animasi liquid. Berlaku setelah aplikasi dibuka ulang dan mati secara bawaan.
 
