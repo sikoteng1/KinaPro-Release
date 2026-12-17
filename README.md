@@ -42,6 +42,8 @@ Kapsul **PDF / IMG / OFFC** di samping judul memilah alat menurut jenis berkas: 
 
 Mulai v1.2.5, mode IMG punya **Kompres gambar**, **Edit gambar** (ubah ukuran, putar, balik, potong dengan rasio atau kotak tarik), dan **Ubah format** antar JPG, PNG, WEBP, HEIC, TIFF, BMP, dan GIF; Gambar ke PDF menerima semua format foto. HEIC sebagai hasil butuh ekstensi HEIF dan HEVC dari Microsoft Store. Mode PDF mendapat **Nomor hal.**, **Watermark** (teks atau gambar), **Hitamkan** (halaman bertanda dijadikan gambar sehingga tulisan di bawah kotak hitam benar-benar hilang), **Kunci PDF** (AES-256), dan **Buka kunci** (memakai [qpdf](https://github.com/qpdf/qpdf), Apache-2.0).
 
+Mulai v1.2.6, kotak upload mengecil setelah berkas masuk dan berkas gambar punya thumbnail. **Edit gambar** menjadi satu berkas dengan pratinjau langsung, **Kompres gambar** memakai pilihan Quality hemat 25%, 50%, atau 75% dengan perkiraan ukuran sebelum diproses, dan panel Dokumen membesar otomatis saat berkas masuk.
+
 Mulai v1.2.3, setelah sebuah pekerjaan selesai maskot mengeluarkan berkas hasilnya sesuai jenis dan jumlah (PDF atau JPG), dan saat memindai visornya menampilkan garis pindai serta nomor halaman.
 
 ### SCAN
