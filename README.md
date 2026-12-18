@@ -44,7 +44,7 @@ Mulai v1.2.5, mode IMG punya **Kompres gambar**, **Edit gambar** (ubah ukuran, p
 
 Mulai v1.2.6, kotak upload mengecil setelah berkas masuk dan berkas gambar punya thumbnail. **Edit gambar** menjadi satu berkas dengan pratinjau langsung, **Kompres gambar** memakai pilihan Quality hemat 25%, 50%, atau 75% dengan perkiraan ukuran sebelum diproses, dan panel Dokumen membesar otomatis saat berkas masuk.
 
-Mulai v1.2.7, sekali setiap ganti hari kepala Kina muncul di atas tanggal untuk mengecek versi baru: bila sudah terbaru ia pecah jadi percikan petasan, bila ada update ia mengeluarkan kardus yang bisa diketuk untuk mengunduh dan memasang. Fitur ini mengikuti setelan **Cek otomatis tiap hari**.
+Mulai v1.2.7, sekali setiap ganti hari kepala Kina muncul di atas tanggal untuk mengecek versi baru: bila sudah terbaru ia pecah jadi percikan petasan, bila ada update ia mengeluarkan kardus yang bisa diketuk untuk mengunduh dan memasang. Fitur ini mengikuti setelan **Cek otomatis tiap hari**. Mulai v1.2.8 tombol **Cek Pembaruan** di Pengaturan juga memutar animasi itu.
 
 Mulai v1.2.3, setelah sebuah pekerjaan selesai maskot mengeluarkan berkas hasilnya sesuai jenis dan jumlah (PDF atau JPG), dan saat memindai visornya menampilkan garis pindai serta nomor halaman.
 
