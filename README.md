@@ -46,7 +46,7 @@ Mulai v1.2.6, kotak upload mengecil setelah berkas masuk dan berkas gambar punya
 
 Mulai v1.2.7, sekali setiap ganti hari kepala Kina muncul di atas tanggal untuk mengecek versi baru: bila sudah terbaru ia pecah jadi percikan petasan, bila ada update ia mengeluarkan kardus yang bisa diketuk untuk mengunduh dan memasang. Fitur ini mengikuti setelan **Cek otomatis tiap hari**. Mulai v1.2.8 tombol **Cek Pembaruan** di Pengaturan juga memutar animasi itu.
 
-Mulai v1.2.9, Kompres gambar menjaga warna PNG, satu PDF bisa ditandatangani digital beberapa kali, dan maskot menerima semua jenis gambar. Tugas memahami kalimat seperti "3 hari lagi" atau "nanti malam". Kalender mendukung acara berulang dari berkas .ics, dan acara buatan sendiri bisa diubah serta diberi pengingat. Pomodoro tetap berjalan saat Kina tidur, dan cadangan harian ikut menyimpan gambar Rak.
+Mulai v1.2.9, Kompres gambar menjaga warna PNG, satu PDF bisa ditandatangani digital beberapa kali, dan maskot menerima semua jenis gambar. Tugas memahami kalimat seperti "3 hari lagi" atau "nanti malam". Kalender mendukung acara berulang dari berkas .ics, dan acara buatan sendiri bisa diubah serta diberi pengingat. Pomodoro tetap berjalan saat Kina tidur, dan cadangan harian ikut menyimpan gambar Rak. Mulai v1.2.10 notifikasi Windows tampil dengan nama Kina Pro.
 
 Mulai v1.2.3, setelah sebuah pekerjaan selesai maskot mengeluarkan berkas hasilnya sesuai jenis dan jumlah (PDF atau JPG), dan saat memindai visornya menampilkan garis pindai serta nomor halaman.
 
