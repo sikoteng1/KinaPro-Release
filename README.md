@@ -76,6 +76,9 @@ Mulai v1.3.0, di Pengaturan, di bawah kartu Umum, tekan **Masuk dengan Google** 
 
 Mulai v1.3.0 layar edit tugas juga punya tombol perbesar.
 
+## Jaringan dan speed test
+Mulai v1.4.0, baris atas panel menampilkan kecepatan yang sedang terpakai dalam Mbps. Ketuk ikonnya untuk melihat nama jaringan, sinyal, dan hasil tes terakhir, atau jalankan speed test [Fast.com](https://fast.com) langsung di dalam panel. Tes mulai otomatis dan memakai kuota internet.
+
 ## Data
 Centang **Buka otomatis saat Windows menyala** di Pengaturan mengatur apakah Kina Pro ikut terbuka; mulai v1.2.1 centang itu juga mengikuti Startup apps di Task Manager.
 
