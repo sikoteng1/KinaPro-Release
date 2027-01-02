@@ -25,11 +25,12 @@ Installer belum memakai sertifikat penerbit, jadi Windows SmartScreen bisa menam
 | Catatan | Catatan singkat, ekspor txt |
 | Kalkulator | Hitung biasa dan kurs mata uang; panel angka bisa diperbesar |
 | Kalender | Acara dan impor `.ics` |
-| Rak gambar | Simpan gambar sementara |
+| Rak Paste | Simpan gambar, atau teks yang sering ditempel |
+| Kode | Kode login 2 langkah (authenticator) dengan PIN |
 | Sistem | Cuaca, peringatan disk, RAM, dan kesehatan disk |
 | Dokumen | Alat PDF, gambar, dan Office (di bawah) |
-| Customize | Warna, karakter, ukuran, kecepatan animasi |
-| Pengaturan | Pembaruan, cadangan data, jembatan AI (Claude Code, Antigravity) |
+| Customize | Warna, karakter (Kina Neko atau berkas sendiri), ukuran, kecepatan animasi |
+| Pengaturan | Pembaruan, cadangan data, jembatan AI (Claude Code), privasi |
 
 <p><img src="docs/control.png" width="240" alt="Pusat Kontrol"> <img src="docs/tasks.png" width="240" alt="Aktivitas"> <img src="docs/calc.png" width="240" alt="Kalkulator"> <img src="docs/settings.png" width="240" alt="Customize"></p>
 
@@ -78,6 +79,15 @@ Mulai v1.3.0 layar edit tugas juga punya tombol perbesar.
 
 ## Jaringan dan speed test
 Mulai v1.4.0, baris atas panel menampilkan kecepatan yang sedang terpakai dalam Mbps. Ketuk ikonnya untuk melihat nama jaringan, sinyal, dan hasil tes terakhir, atau jalankan speed test [Fast.com](https://fast.com) langsung di dalam panel. Tes mulai otomatis dan memakai kuota internet.
+
+## Rak Paste, Kode, dan Privasi
+Mulai v1.5.0, halaman Rak punya pilihan **Gambar** dan **Teks**. Di Teks, tekan **Tempel** untuk menyimpan isi clipboard, lalu klik kartunya untuk menyalin lagi. Maksimal 100 teks; yang disematkan tidak ikut terhapus. Kina Pro tidak merekam riwayat clipboard.
+
+Halaman **Kode** menampilkan kode login 2 langkah. Buat PIN (minimal 6), lalu impor `authenticator.txt` dari menu Backup di ekstensi [Authenticator](https://github.com/Authenticator-Extension/Authenticator), atau pindai QR akun (termasuk ekspor Google Authenticator) dengan webcam. Tombol pindai hanya muncul bila ada webcam. Halaman ini bisa juga dibuka dengan Windows Hello. PIN tidak bisa dipulihkan, dan kunci akun tidak ikut sinkronisasi, cadangan, atau ekspor, jadi simpan cadangannya di tempat lain.
+
+Di Pengaturan ada kartu **Privasi** yang menjelaskan data apa disimpan di mana.
+
+Mulai v1.5.0 karakter Robot Visor dan jembatan Antigravity dihapus. Pengaturan hook Claude Code yang sudah terpasang tetap jalan.
 
 ## Data
 Centang **Buka otomatis saat Windows menyala** di Pengaturan mengatur apakah Kina Pro ikut terbuka; mulai v1.2.1 centang itu juga mengikuti Startup apps di Task Manager.
