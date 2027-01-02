@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: file:; media-src 'self' data: blob: file:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <title>Kina Hub</title>
+  <link rel="stylesheet" href="hub.css" />
+</head>
+<body>
+  <div id="hubRoot">
+    <div id="hubCard">
+
+      <!-- HEADER: Equalizer · Baterai · Tanggal & Jam · Tutup -->
+      <!-- Ruang tombol update: kepala Kina, kardus, dan status (diisi upd_peek.js) -->
+      <div id="updPeek"></div>
+
+      <div class="hub-header">
+        <button id="eqBtn" class="eq-btn" title="Musik">
+          <span class="eq-bar" id="eqBar0"></span>
+          <span class="eq-bar" id="eqBar1"></span>
+          <span class="eq-bar" id="eqBar2"></span>
+        </button>
+
+        <div class="header-center">
+          <button id="netChip" class="net-chip" title="Jaringan dan speed test"><svg class="pizza" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 1.5 8.3a16.5 16.5 0 0 1 21 0Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span id="netChipRate">…</span></button>
+          <div class="battery-ring" id="headerBatWrap" title="Tersambung listrik">
+            <svg width="22" height="22" viewBox="0 0 22 22">
+              <circle cx="11" cy="11" r="8.5" stroke="rgba(255,255,255,0.12)" stroke-width="2.6" fill="none" />
+              <circle id="headerBatArc" cx="11" cy="11" r="8.5" stroke="#30D158" stroke-width="2.6" fill="none"
+                      stroke-linecap="round" transform="rotate(-90 11 11)"
+                      pathLength="1" stroke-dasharray="1" stroke-dashoffset="0" />
+            </svg>
+            <span id="headerBatBolt" class="battery-bolt" style="color:#30D158;">⚡</span>
+          </div>
+          <span id="headerDate" class="header-date">Kam 26 Nov 2026</span>
+          <span id="headerTime" class="header-time">16.45</span>
+        </div>
+
+        <button id="closeHubBtn" class="circle-btn" title="Tutup (Esc)">✕</button>
+      </div>
+
+      <!-- Kotak info jaringan -->
+      <div id="netPop" class="net-pop" hidden>
+        <div class="net-row"><span>Jaringan</span><b id="netName">–</b></div>
+        <div class="net-row"><span>Sinyal</span><b id="netSignal">–</b></div>
+        <div class="net-row"><span>Kecepatan internet</span><b id="netLast">Belum dites</b></div>
+        <div class="net-note net-when" id="netLastWhen"></div>
+        <div class="net-row"><span>Unduh sekarang</span><b id="netDown">–</b></div>
+        <div class="net-row"><span>Unggah sekarang</span><b id="netUp">–</b></div>
+        <button class="pill-btn" id="speedOpenBtn">Speed test</button>
+        <div class="net-note">Fast.com · langsung mengetes, memakai kuota</div>
+      </div>
+
+      <!-- Speed test: halaman web Fast.com ditempel di atas #speedWeb oleh proses utama -->
+      <div id="speedPage" hidden>
+        <div class="speed-head"><h2 class="page-title">Speed test</h2><button class="pill-btn soft" id="speedBackBtn">‹ Kembali</button></div>
+        <div id="speedWeb"><span id="speedMsg"></span></div>
+      </div>
+
+      <!-- PAGER VIEWPORT (10 Halaman Carousel — Paling Awal: Pusat Kontrol) -->
+      <div id="pagerViewport">
+
+        <!-- 0. PUSAT KONTROL (Wi-Fi, Bluetooth, Volume Slider, Kecerahan Slider) -->
+        <div class="hub-page parked" data-tab="control" id="page-control">
+          <div class="page-title-row">
+            <h2 class="page-title">Pusat Kontrol</h2>
+          </div>
+
+          <div class="ctrl-tiles-grid">
+            <button class="ctrl-tile active" id="ctrlWifiBtn" title="Klik untuk nyalakan / matikan Wi-Fi">
+              <div class="ctrl-tile-icon"><svg class="pizza pizza-big" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 1.5 8.3a16.5 16.5 0 0 1 21 0Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+              <div style="min-width:0;">
+                <div class="ctrl-tile-title">Wi-Fi</div>
+                <div class="ctrl-tile-sub" id="ctrlWifiSub">Terhubung</div>
+              </div>
+            </button>
+
+            <button class="ctrl-tile active" id="ctrlBtBtn" title="Klik untuk nyalakan / matikan Bluetooth">
+              <div class="ctrl-tile-icon">🦷</div>
+              <div style="min-width:0;">
+                <div class="ctrl-tile-title">Bluetooth</div>
+                <div class="ctrl-tile-sub" id="ctrlBtSub">Aktif</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Slider Volume -->
+          <div class="ctrl-slider-card">
+            <div class="ctrl-slider-head">
+              <span>Suara Sistem</span>
+              <span id="ctrlVolPct" style="color:var(--accent-soft);font-variant-numeric:tabular-nums;">70%</span>
+            </div>
+            <div class="ctrl-slider-row">
+              <button class="circle-btn" id="ctrlMuteBtn" style="width:26px;height:26px;font-size:13px;" title="Bisu / Bunyikan">🔊</button>
+              <input type="range" class="ctrl-range" id="ctrlVolSlider" min="0" max="100" value="70" />
+            </div>
+          </div>
+
+          <!-- Slider Kecerahan -->
+          <div class="ctrl-slider-card">
+            <div class="ctrl-slider-head">
+              <span>Kecerahan Layar</span>
+              <span id="ctrlBriPct" style="color:var(--accent-soft);font-variant-numeric:tabular-nums;">80%</span>
+            </div>
+            <div class="ctrl-slider-row">
+              <span style="width:26px;text-align:center;font-size:14px;">🔆</span>
+              <input type="range" class="ctrl-range" id="ctrlBriSlider" min="5" max="100" value="80" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. MUSIK (Terhubung Otomatis ke YouTube Music, Spotify, YouTube & Background Media Windows) -->
+        <div class="hub-page parked" data-tab="music" id="page-music">
+          <div style="display:flex;align-items:center;justify-content:space-between;position:relative;z-index:30;">
+            <span id="mediaSourceBadge" style="font-size:10.5px;font-weight:700;letter-spacing:0.4px;color:var(--accent-soft);background:rgba(255,255,255,0.07);padding:3px 9px;border-radius:99px;">🎧 BACKGROUND MEDIA</span>
+
+            <!-- Hover & Click-Pin Menu "Bentang Karpet" Pilihan Platform Musik/Video (Dengan SVG Resmi) -->
+            <div class="media-launcher-wrap" id="mediaLauncherWrap">
+              <button class="pill-btn soft media-launcher-btn" id="openYtmBtn" style="padding:4px 10px;font-size:11px;" title="Hover atau klik untuk mengunci menu pilihan platform; klik ikon ▶ untuk langsung buka">
+                <span class="launcher-play-trigger" id="launchDirectIcon" title="Klik untuk langsung membuka platform ini">▶</span>
+                <span id="openMediaBtnLabel">YouTube Music</span>
+                <span class="launcher-caret">▾</span>
+              </button>
+              <div class="carpet-menu" id="mediaCarpetMenu">
+                <button class="carpet-item" data-launch-platform="ytm" title="Buka YouTube Music (App PC / Web Default)">
+                  <span class="carpet-svg-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <circle cx="12" cy="12" r="11" fill="#FF0033"/>
+                      <circle cx="12" cy="12" r="6.4" stroke="#FFFFFF" stroke-width="1.5" fill="none"/>
+                      <polygon points="10.3,9.3 15.2,12 10.3,14.7" fill="#FFFFFF"/>
+                    </svg>
+                  </span>
+                  <div class="carpet-text">
+                    <span class="carpet-title">YouTube Music</span>
+                    <span class="carpet-sub">App PC / Web Default</span>
+                  </div>
+                </button>
+                <button class="carpet-item" data-launch-platform="spotify" title="Buka Spotify (App PC / Web Default)">
+                  <span class="carpet-svg-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <circle cx="12" cy="12" r="11" fill="#1ED760"/>
+                      <path d="M7.2 9.6C10.5 8.6 14.5 8.8 17.4 10.5" stroke="#000000" stroke-width="1.85" stroke-linecap="round"/>
+                      <path d="M7.9 12.6C10.6 11.8 13.9 12.0 16.3 13.4" stroke="#000000" stroke-width="1.6" stroke-linecap="round"/>
+                      <path d="M8.5 15.4C10.7 14.8 13.3 14.9 15.2 16.0" stroke="#000000" stroke-width="1.35" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <div class="carpet-text">
+                    <span class="carpet-title">Spotify</span>
+                    <span class="carpet-sub">App PC / Web Default</span>
+                  </div>
+                </button>
+                <button class="carpet-item" data-launch-platform="youtube" title="Buka YouTube (App PC / Web Default)">
+                  <span class="carpet-svg-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#FF0033"/>
+                      <polygon points="10,8.8 15.8,12 10,15.2" fill="#FFFFFF"/>
+                    </svg>
+                  </span>
+                  <div class="carpet-text">
+                    <span class="carpet-title">YouTube</span>
+                    <span class="carpet-sub">App PC / Web Default</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="music-compact-top" style="margin-top:2px;">
+            <div class="artwork-box" id="ytCompactArt" style="width:68px;height:68px;">🎵</div>
+            <div class="music-meta" style="padding-top:2px;">
+              <div class="music-title" id="ytCompactTitle">Belum ada musik</div>
+              <div class="music-sub" id="ytCompactSub">Putar lagu di YouTube Music, Spotify, atau Browser</div>
+            </div>
+          </div>
+
+          <div class="scrub-row" id="ytScrubRow" style="opacity:0.4;margin-top:2px;">
+            <span class="scrub-time" id="ytCurTime">00.00</span>
+            <div class="scrub-track" id="ytScrubTrack" title="Klik untuk geser waktu lagu">
+              <div class="scrub-bg"><div class="scrub-fill" id="ytScrubFill"></div></div>
+            </div>
+            <span class="scrub-time" id="ytDurTime">00.00</span>
+          </div>
+
+          <div class="transport-row" style="gap:12px;margin-top:2px;">
+            <button class="transport-btn" id="mediaPrevBtn" title="Lagu sebelumnya" style="font-size:17px;">⏮</button>
+            <button class="transport-btn" id="ytBack10Btn" title="Mundur 10 detik" style="font-size:16px;">⏪</button>
+            <button class="transport-btn main" id="ytPlayPauseBtn" title="Putar / Jeda" style="width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:18px;">▶</button>
+            <button class="transport-btn" id="ytFwd10Btn" title="Maju 10 detik" style="font-size:16px;">⏩</button>
+            <button class="transport-btn" id="mediaNextBtn" title="Lagu berikutnya" style="font-size:17px;">⏭</button>
+            <button class="transport-btn repeat-btn state-off" id="mediaRepeatBtn" data-repeat="off" title="Ulangi: Mati" aria-label="Mode Ulangi">
+              <svg class="repeat-svg" width="19" height="19" viewBox="0 0 24 24" fill="none">
+                <path d="M17 2L21 6L17 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3 11V9C3 7.34315 4.34315 6 6 6H21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M7 22L3 18L7 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M21 13V15C21 16.6569 19.6569 18 18 18H3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle class="repeat-one-dot" cx="12" cy="12" r="2.2" fill="currentColor"/>
+                <text class="repeat-one-num" x="12" y="14.5" text-anchor="middle" font-size="8.2" font-weight="800" fill="currentColor">1</text>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. FOKUS (Pomodoro & Suara Ambient DSP) -->
+        <div class="hub-page parked" data-tab="focus" id="page-focus">
+          <div class="focus-top">
+            <div class="focus-ring-wrap">
+              <svg width="100" height="100" viewBox="0 0 100 100">
+                <circle id="pomoRingBg" cx="50" cy="50" r="41" stroke="rgba(255,69,58,0.22)" stroke-width="9" fill="none" />
+                <circle id="pomoRingFg" cx="50" cy="50" r="41" stroke="#FF453A" stroke-width="9" fill="none"
+                        stroke-linecap="round" transform="rotate(-90 50 50)"
+                        pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"
+                        style="transition: stroke-dashoffset 0.3s linear, stroke 0.3s ease;" />
+              </svg>
+              <span style="position:absolute;font-size:28px;">⏱</span>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+              <div id="pomoCaption" style="font-size:12.5px;color:var(--sub-text);">fokus time</div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button class="step-btn" id="pomoMinusBtn">−</button>
+                <span class="focus-time-big" id="pomoTimeText">25:00</span>
+                <button class="step-btn" id="pomoPlusBtn">+</button>
+                <div class="spacer"></div>
+                <button class="circle-btn" id="pomoResetBtn" style="width:28px;height:28px;" title="Ulangi">↻</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <button class="mode-pill" id="pomoBreakModeBtn">☕ break</button>
+                <button class="pomo-play-btn" id="pomoToggleBtn">▶</button>
+                <button class="mode-pill active" id="pomoFocusModeBtn">🔒 fokus</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="height:1px;background:rgba(255,255,255,0.06);margin:2px 0;"></div>
+
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-size:10.5px;font-weight:700;letter-spacing:0.6px;color:var(--sub-text);">SUARA FOKUS</span>
+              <div style="display:flex;align-items:center;gap:4px;">
+                <span style="font-size:11px;color:var(--sub-text);">Sesi hari ini</span>
+                <div id="pomoDotsWrap" style="display:flex;gap:4px;"></div>
+              </div>
+            </div>
+            <div class="sound-grid" id="ambientGrid">
+              <button class="sound-btn" data-amb="0" title="Hujan">🌧</button>
+              <button class="sound-btn" data-amb="1" title="Ombak">🌊</button>
+              <button class="sound-btn" data-amb="2" title="Api unggun">🔥</button>
+              <button class="sound-btn" data-amb="3" title="White noise">💨</button>
+              <button class="sound-btn" data-amb="4" title="Pink noise">〰</button>
+              <button class="sound-btn" data-amb="5" title="Brown noise">🔉</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-size:11px;color:var(--sub-text);">🔈</span>
+              <input type="range" id="ambientVolSlider" min="0" max="1" step="0.02" value="0.5" style="flex:1;accent-color:#fff;" />
+              <span style="font-size:11px;color:var(--sub-text);">🔊</span>
+              <select id="ambientSleepSelect" style="background:var(--row-bg);color:#fff;border:none;border-radius:8px;padding:3px 6px;font-size:11px;">
+                <option value="0">🌙 Timer</option>
+                <option value="15">15m</option>
+                <option value="30">30m</option>
+                <option value="60">60m</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. TUGAS (Proyek · Tanggal · Prioritas · NLP) -->
+        <div class="hub-page parked" data-tab="tasks" id="page-tasks">
+          <div class="page-title-row">
+            <h2 class="page-title">Aktivitas</h2>
+            <button class="circle-btn" id="newProjectTopBtn" style="width:26px;height:26px;" title="Buat proyek baru">✎</button>
+            <div class="spacer"></div>
+            <button class="expand-btn" data-expand="tasks" title="Perbesar"><span class="exp-ico">⤢</span></button>
+          </div>
+
+          <div class="scope-bar swipe-block" id="taskScopeBar"></div>
+          <div id="taskScopeHeader" style="display:flex;align-items:baseline;gap:8px;padding:0 2px;"></div>
+
+          <!-- Quick Add Bar -->
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div class="input-field">
+              <span style="color:var(--accent);font-weight:900;font-size:15px;">⊕</span>
+              <input type="text" id="taskQuickInput" placeholder="Tambah tugas… coba: rapat besok jam 10 !tinggi" />
+              <button id="taskQuickSubmitBtn" class="circle-btn active" style="width:22px;height:22px;font-size:11px;display:none;">↵</button>
+            </div>
+            <div class="token-row">
+              <button class="token-pill" id="tokDateBtn">📅 <span id="tokDateLabel">Tanggal</span> ▾</button>
+              <button class="token-pill" id="tokPrioBtn">🏳 <span id="tokPrioLabel">Prioritas</span> ▾</button>
+              <button class="token-pill" id="tokProjBtn">📥 <span id="tokProjLabel">Inbox</span> ▾</button>
+            </div>
+            <div id="quickPickerBox" class="card-box" style="display:none;padding:10px;"></div>
+          </div>
+
+          <div class="scroll-area" id="taskListContainer"></div>
+
+          <!-- Undo Delete Toast -->
+          <div id="taskUndoToast" style="display:none;position:absolute;bottom:4px;left:12px;right:12px;background:#1E293B;border:1px solid rgba(255,255,255,0.1);border-radius:99px;padding:6px 12px;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(0,0,0,0.4);z-index:15;">
+            <span>🗑 Tugas dihapus</span>
+            <div class="spacer"></div>
+            <button class="pill-btn" id="taskUndoBtn" style="padding:4px 10px;font-size:11.5px;">Urungkan</button>
+            <button id="taskUndoDismissBtn" style="background:transparent;border:none;color:var(--sub-text);cursor:pointer;">✕</button>
+          </div>
+
+          <!-- Overlay Detail Tugas -->
+          <div class="subpage-overlay" id="taskDetailOverlay"></div>
+          <!-- Overlay Buat/Ubah Proyek -->
+          <div class="subpage-overlay" id="projectEditorOverlay"></div>
+        </div>
+
+        <!-- 4. CATATAN ("Catatan hari ini") -->
+        <div class="hub-page parked" data-tab="notes" id="page-notes">
+          <div class="page-title-row">
+            <input type="text" id="noteTitleInput" value="Catatan hari ini"
+                   style="background:transparent;border:none;outline:none;color:#fff;font-size:21px;font-weight:700;flex:1;min-width:0;" />
+            <select id="noteSelector" style="background:var(--row-bg);color:#fff;border:none;border-radius:8px;padding:4px 8px;font-size:12px;max-width:110px;"></select>
+            <button class="circle-btn" id="noteNewBtn" style="width:26px;height:26px;" title="Catatan baru">+</button>
+            <button class="expand-btn" data-expand="notes" title="Perbesar"><span class="exp-ico">⤢</span></button>
+          </div>
+
+          <textarea id="noteBodyInput" placeholder="Tulis apa saja di sini — tersimpan otomatis."
+                    style="flex:1;width:100%;background:transparent;border:none;outline:none;color:rgba(255,255,255,0.92);font-size:14px;line-height:1.45;resize:none;"></textarea>
+
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="noteStatusText" style="font-size:12.5px;color:rgba(255,255,255,0.85);">0 kata</span>
+            <div class="spacer"></div>
+            <button class="circle-btn" id="noteUndoBtn" style="width:28px;height:28px;display:none;" title="Urungkan hapus catatan">↶</button>
+            <button class="circle-btn" id="noteDeleteBtn" style="width:28px;height:28px;color:var(--red);" title="Hapus catatan">🗑</button>
+            <button class="pill-btn soft" id="noteExportBtn">export txt</button>
+            <button class="pill-btn soft" id="noteSaveBtn">Simpan</button>
+          </div>
+        </div>
+
+        <!-- 5. KALKULATOR & KURS LIVE USD/IDR -->
+        <div class="hub-page parked" data-tab="calc" id="page-calc">
+          <div class="page-title-row">
+            <h2 class="page-title">Kalkulator</h2>
+            <div class="spacer"></div>
+            <span id="calcNotice" style="font-size:12px;font-weight:600;color:var(--mint);"></span>
+            <button class="circle-btn" id="calcHistoryBtn" style="width:28px;height:28px;" title="Riwayat hitungan">🕒</button>
+          </div>
+
+          <div class="mode-segmented">
+            <button class="mode-seg-btn active" data-calcmode="plain">Biasa</button>
+            <button class="mode-seg-btn" data-calcmode="fx">Kurs mata uang</button>
+          </div>
+
+          <div class="calc-display-wrap" id="calcDisplayWrap">
+            <div class="calc-display swipe-block" id="calcDisplayArea"></div>
+            <button class="expand-btn calc-exp" data-expand="calc" title="Perbesar"><span class="exp-ico">⤢</span></button>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:6px;height:18px;">
+            <span id="fxStatusDot" style="width:6px;height:6px;border-radius:50%;background:var(--sub-text);"></span>
+            <span id="fxRateText" style="font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;">Kurs USD/IDR</span>
+            <span id="fxStatusText" style="font-size:11.5px;color:var(--sub-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">memuat…</span>
+            <div class="spacer"></div>
+            <button id="fxRefreshBtn" style="background:transparent;border:none;color:rgba(255,255,255,0.8);cursor:pointer;font-size:12px;" title="Perbarui kurs sekarang">↻</button>
+          </div>
+
+          <div id="calcKeypadWrap" class="calc-keypad"></div>
+          <div id="calcHistoryWrap" class="card-box" style="display:none;height:228px;flex-direction:column;gap:8px;"></div>
+        </div>
+
+        <!-- 6. KALENDER (Lokal + Tugas + Import/Subscribe .ics) -->
+        <div class="hub-page parked" data-tab="calendar" id="page-calendar">
+          <div class="page-title-row">
+            <h2 class="page-title">Kalender</h2>
+            <div class="spacer"></div>
+            <button class="pill-btn soft" id="calImportIcsBtn" style="font-size:11px;padding:4px 9px;" title="Impor file .ics atau URL Google Calendar">📅 .ics / Sync</button>
+          </div>
+
+          <div class="scroll-area">
+            <div class="card-box" style="padding:10px;">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
+                <span id="calMonthTitle" style="font-size:15px;font-weight:700;">November 2026</span>
+                <div class="spacer"></div>
+                <button class="pill-btn soft" id="calTodayBtn" style="padding:4px 10px;font-size:11.5px;">Hari ini</button>
+                <button class="circle-btn" id="calPrevBtn" style="width:24px;height:24px;">‹</button>
+                <button class="circle-btn" id="calNextBtn" style="width:24px;height:24px;">›</button>
+              </div>
+              <div class="cal-grid" id="calGridHeader"></div>
+              <div class="cal-grid" id="calGridDays"></div>
+            </div>
+
+            <!-- Panel Sync .ics / URL iCal -->
+            <div class="card-box" id="calIcsPanel" style="display:none;flex-direction:column;gap:8px;">
+              <div class="section-title">🔗 Sinkronisasi Kalender (.ics / Google Calendar)</div>
+              <div style="display:flex;gap:6px;">
+                <button class="pill-btn" id="calPickIcsFileBtn">Impor File .ics…</button>
+                <button class="pill-btn soft" id="calRefreshFeedsBtn">Segarkan URL</button>
+              </div>
+              <div class="input-field">
+                <span>🌐</span>
+                <input type="text" id="calIcsUrlInput" placeholder="Tempel Secret Address in iCal format (.ics) lalu Enter" />
+              </div>
+              <div id="calFeedNote" style="font-size:11.5px;line-height:1.35;"></div>
+              <div id="calFeedsList" style="display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--sub-text);"></div>
+            </div>
+
+            <!-- Kartu Acara & Tugas Hari Terpilih -->
+            <div class="card-box" style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span id="calSelectedDayTitle" style="font-size:13px;font-weight:700;">Kamis, 26 November</span>
+                <button class="pill-btn" id="calToggleAddBtn" style="padding:4px 10px;font-size:11.5px;">+ Acara</button>
+              </div>
+
+              <div id="calAddForm" style="display:none;flex-direction:column;gap:8px;background:rgba(255,255,255,0.05);padding:10px;border-radius:10px;">
+                <div class="input-field">
+                  <span>✎</span>
+                  <input type="text" id="calEvTitleInput" placeholder="Judul acara" />
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <label style="font-size:11.5px;display:flex;align-items:center;gap:4px;">
+                    <input type="checkbox" id="calEvAllDay" /> Seharian
+                  </label>
+                  <input type="time" id="calEvTime" value="09:00" style="background:var(--row-bg);color:#fff;border:none;border-radius:6px;padding:3px 6px;font-size:11.5px;" />
+                  <select id="calEvDuration" style="background:var(--row-bg);color:#fff;border:none;border-radius:6px;padding:3px 6px;font-size:11.5px;">
+                    <option value="15">15 mnt</option>
+                    <option value="30">30 mnt</option>
+                    <option value="60" selected>1 jam</option>
+                    <option value="90">1,5 jam</option>
+                    <option value="120">2 jam</option>
+                  </select>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <input type="date" id="calEvDate" title="Tanggal acara" style="background:var(--row-bg);color:#fff;border:none;border-radius:6px;padding:3px 6px;font-size:11.5px;" />
+                  <select id="calEvRemind" title="Pengingat" style="background:var(--row-bg);color:#fff;border:none;border-radius:6px;padding:3px 6px;font-size:11.5px;flex:1;min-width:0;"></select>
+                  <button class="pill-btn" id="calEvSaveBtn">Simpan</button>
+                </div>
+              </div>
+
+              <div id="calDayEventsList" style="display:flex;flex-direction:column;gap:6px;"></div>
+
+              <div class="bucket-header" style="padding-top:4px;">
+                <span style="color:var(--mint);">☑</span>
+                <span>TUGAS</span>
+                <div class="bucket-line"></div>
+              </div>
+              <div id="calDayTasksList" style="display:flex;flex-direction:column;gap:4px;"></div>
+              <div class="input-field">
+                <span style="color:var(--accent);font-weight:700;">+</span>
+                <input type="text" id="calDayTaskInput" placeholder="Tambah tugas untuk hari ini…" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. RAK GAMBAR (Shelf) -->
+        <div class="hub-page parked" data-tab="shelf" id="page-shelf">
+          <div class="page-title-row">
+            <h2 class="page-title">Rak Paste</h2>
+            <div class="spacer"></div>
+            <button class="expand-btn" data-expand="shelf" title="Perbesar"><span class="exp-ico">⤢</span></button>
+          </div>
+          <div class="rak-seg">
+            <button type="button" data-rak="gambar">Gambar</button>
+            <button type="button" data-rak="teks">Teks</button>
+          </div>
+          <div class="rak-pane" id="rakImages">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span id="shelfFeedback" style="font-size:12px;color:var(--sub-text);">Seret sekali, tempel kapan saja</span>
+              <div class="spacer"></div>
+              <button class="pill-btn soft" id="shelfPasteBtn">📋 Tempel</button>
+              <button class="circle-btn" id="shelfClearBtn" style="width:26px;height:26px;display:none;" title="Hapus semua gambar">🗑</button>
+            </div>
+            <div id="shelfDropArea" style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+              <div class="shelf-dropzone" id="shelfEmptyZone">
+                <span style="font-size:26px;">📥</span>
+                <span style="font-size:12.5px;font-weight:500;">Taruh / tempel gambar di sini (Ctrl+V)</span>
+              </div>
+              <div class="scroll-area" id="shelfGridScroll" style="display:none;">
+                <div class="shelf-grid" id="shelfGrid"></div>
+              </div>
+            </div>
+          </div>
+          <div class="rak-pane" id="rakText" hidden>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span id="pasteFeedback" style="font-size:12px;color:var(--sub-text);">Klik kartu untuk menyalin</span>
+              <div class="spacer"></div>
+              <button class="pill-btn soft" id="pasteAddBtn">📋 Tempel</button>
+              <button class="circle-btn" id="pasteClearBtn" style="width:26px;height:26px;" title="Hapus yang tidak disematkan" hidden>🗑</button>
+            </div>
+            <div class="shelf-dropzone" id="pasteEmpty">
+              <span style="font-size:26px;">📝</span>
+              <span style="font-size:12.5px;font-weight:500;">Taruh / tempel teks di sini (Ctrl+V)</span>
+            </div>
+            <div class="scroll-area" id="pasteListWrap" hidden>
+              <div class="paste-list" id="pasteList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KODE VERIFIKASI -->
+        <div class="hub-page parked" data-tab="kode" id="page-kode">
+          <div class="page-title-row">
+            <h2 class="page-title">Kode</h2>
+            <div class="spacer"></div>
+            <button class="pill-btn soft" id="kodeLockBtn" hidden>🔒 Kunci</button>
+          </div>
+          <div class="kode-note" id="kodeNote" aria-live="polite"></div>
+          <div class="kode-pane" id="kodeSetup" hidden>
+            <span style="font-size:26px;">🔐</span>
+            <span>Buat PIN untuk halaman ini (minimal 6 karakter)</span>
+            <div class="input-field"><input type="password" id="kodeNewPin" placeholder="PIN baru" autocomplete="off" /></div>
+            <div class="input-field"><input type="password" id="kodeNewPin2" placeholder="Ulangi PIN" autocomplete="off" /></div>
+            <button class="pill-btn" id="kodeSetupBtn">Buat PIN</button>
+            <span class="kp-note">PIN tidak bisa dipulihkan. Kalau lupa, akun harus diimpor ulang.</span>
+          </div>
+          <div class="kode-pane" id="kodeLocked">
+            <span style="font-size:26px;">🔒</span>
+            <span>Terkunci</span>
+            <div class="input-field"><input type="password" id="kodePin" placeholder="Masukkan PIN" autocomplete="off" /></div>
+            <button class="pill-btn" id="kodeUnlockBtn">Buka</button>
+            <button class="pill-btn soft" id="kodeHelloBtn" type="button" hidden>🙂 Buka dengan Windows Hello</button>
+            <button class="kode-link" id="kodeResetBtn" type="button">Lupa PIN</button>
+          </div>
+          <div class="scroll-area" id="kodeOpen" hidden>
+            <div class="kp-note" id="kodeEmpty" hidden>Belum ada akun. Unduh authenticator.txt dari menu Backup di ekstensi, lalu impor.<span id="kodeEmptyCam" hidden> Atau pindai QR akun, termasuk dari Google Authenticator: menu Transfer accounts, Export.</span></div>
+            <div class="kode-list" id="kodeList"></div>
+            <button class="pill-btn soft" id="kodeImportBtn">Impor berkas</button>
+            <button class="pill-btn soft" id="kodeScanBtn" type="button" hidden>📷 Pindai QR dengan webcam</button>
+            <button class="kode-link" id="kodeHelloToggle" type="button" hidden></button>
+          </div>
+          <div class="kode-pane kode-scan" id="kodeScan" hidden>
+            <video id="kodeVideo" muted playsinline></video>
+            <span class="kp-note">Arahkan QR ke webcam, jarak 20-40 cm. Gambar hanya dibaca di perangkat ini dan tidak disimpan.</span>
+            <button class="pill-btn soft" id="kodeScanStop" type="button">Batal</button>
+          </div>
+        </div>
+
+        <!-- 8. SISTEM & CUACA -->
+        <div class="hub-page parked" data-tab="system" id="page-system">
+          <div class="page-title-row">
+            <h2 class="page-title">Sistem</h2>
+          </div>
+          <div class="scroll-area">
+            <!-- Banner peringatan aktif -->
+            <div class="card-box al-banner" id="alBanner" hidden></div>
+
+            <!-- Kartu Cuaca Open-Meteo -->
+            <div class="card-box" id="wxCard" style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;align-items:center;gap:12px;">
+              <span id="wxIcon" style="font-size:32px;width:42px;text-align:center;">⛅</span>
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;align-items:baseline;gap:6px;">
+                  <span id="wxTemp" style="font-size:25px;font-weight:700;">--°C</span>
+                  <span id="wxLabel" style="font-size:12px;color:var(--sub-text);">Memuat…</span>
+                </div>
+                <div id="wxDetail" style="font-size:11px;color:var(--sub-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Jakarta</div>
+              </div>
+              <button class="circle-btn" id="wxRefreshBtn" style="width:26px;height:26px;" title="Perbarui cuaca">↻</button>
+              </div>
+              <div id="wxForecast" class="wx-forecast" hidden>
+                <div id="wxHourly" class="wx-hourly"></div>
+                <div id="wxDaily" class="wx-daily"></div>
+              </div>
+            </div>
+
+            <!-- Gauges CPU & RAM -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div class="card-box" style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+                <div style="position:relative;width:76px;height:76px;display:flex;align-items:center;justify-content:center;">
+                  <svg width="76" height="76" viewBox="0 0 76 76">
+                    <circle cx="38" cy="38" r="30" stroke="rgba(255,255,255,0.08)" stroke-width="7" fill="none"
+                            stroke-linecap="round" transform="rotate(135 38 38)" pathLength="1" stroke-dasharray="0.75 1" />
+                    <circle id="sysCpuArc" cx="38" cy="38" r="30" stroke="var(--accent)" stroke-width="7" fill="none"
+                            stroke-linecap="round" transform="rotate(135 38 38)" pathLength="1" stroke-dasharray="0 1" />
+                  </svg>
+                  <span id="sysCpuPct" style="position:absolute;font-size:16px;font-weight:700;">0%</span>
+                </div>
+                <span style="font-size:12px;font-weight:600;">CPU</span>
+                <span id="sysCpuDetail" style="font-size:10.5px;color:var(--sub-text);">0% digunakan</span>
+              </div>
+
+              <div class="card-box" style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+                <div style="position:relative;width:76px;height:76px;display:flex;align-items:center;justify-content:center;">
+                  <svg width="76" height="76" viewBox="0 0 76 76">
+                    <circle cx="38" cy="38" r="30" stroke="rgba(255,255,255,0.08)" stroke-width="7" fill="none"
+                            stroke-linecap="round" transform="rotate(135 38 38)" pathLength="1" stroke-dasharray="0.75 1" />
+                    <circle id="sysRamArc" cx="38" cy="38" r="30" stroke="#0A84FF" stroke-width="7" fill="none"
+                            stroke-linecap="round" transform="rotate(135 38 38)" pathLength="1" stroke-dasharray="0 1" />
+                  </svg>
+                  <span id="sysRamPct" style="position:absolute;font-size:16px;font-weight:700;">0%</span>
+                </div>
+                <span style="font-size:12px;font-weight:600;">RAM</span>
+                <span id="sysRamDetail" style="font-size:10.5px;color:var(--sub-text);">0 / 0 GB</span>
+              </div>
+            </div>
+
+            <!-- Sparkline CPU 80 detik -->
+            <div class="card-box">
+              <div class="section-title">📈 Riwayat CPU (80 detik)</div>
+              <canvas id="sysSparkCanvas" width="300" height="44" style="width:100%;height:44px;display:block;"></canvas>
+            </div>
+
+            <!-- Info Baterai, Disk, Suhu, Uptime -->
+            <div class="card-box" style="display:flex;flex-direction:column;gap:8px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+                  <span>🔋 Baterai</span>
+                  <span id="sysBatText" style="color:var(--sub-text);">100%</span>
+                </div>
+                <div style="height:5px;border-radius:99px;background:rgba(255,255,255,0.08);overflow:hidden;">
+                  <div id="sysBatBar" style="height:100%;width:100%;background:var(--mint);"></div>
+                </div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+                  <span>💾 Penyimpanan</span>
+                  <span id="sysDiskText" style="color:var(--sub-text);">-- GB kosong</span>
+                </div>
+                <div style="height:5px;border-radius:99px;background:rgba(255,255,255,0.08);overflow:hidden;">
+                  <div id="sysDiskBar" style="height:100%;width:50%;background:var(--warm);"></div>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;">
+                <span>⚙️ Beban CPU</span>
+                <span id="sysLoadText" style="color:var(--mint);font-weight:600;">Normal</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;">
+                <span>⏱ Menyala sejak</span>
+                <span id="sysUptimeText" style="color:var(--sub-text);">0 menit</span>
+              </div>
+            </div>
+
+            <!-- Kesehatan disk (status dari Windows) -->
+            <div class="card-box" id="sysHealthCard" style="display:flex;flex-direction:column;gap:6px;">
+              <div class="section-title" style="margin:0;">🩺 Kesehatan disk</div>
+              <div id="sysHealthList" class="kp-note">Memeriksa…</div>
+              <div class="kp-note">Status dari Windows. Suhu, keausan, dan jam pakai butuh izin administrator, jadi tidak ditampilkan.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8b. DOKUMEN (alat PDF; skrip dimuat malas oleh docs.js) -->
+        <div class="hub-page parked" data-tab="docs" id="page-docs">
+          <div class="page-title-row">
+            <h2 class="page-title">Dokumen</h2>
+            <div class="spacer"></div>
+            <div class="dc-modes" id="dcModes" role="tablist" aria-label="Jenis berkas"><div class="dc-mode-ind" id="dcModeInd"></div></div>
+            <button class="expand-btn" data-expand="docs" title="Perbesar"><span class="exp-ico">⤢</span></button>
+          </div>
+          <div class="dc-tools-win" id="dcToolsWin"><div class="dc-tools" id="dcTools"></div></div>
+          <div class="dc-tip" id="dcTip"></div>
+          <div class="scroll-area" id="dcBody">
+            <div class="dc-out">
+              <div class="dc-out-text"><span>Folder hasil</span><span id="dcOutPath">Belum dipilih</span></div>
+              <button class="pill-btn soft" id="dcOutBtn">Pilih lokasi</button>
+            </div>
+            <div class="dc-drop" id="dcDrop">
+              <span class="dc-drop-icon">📄</span>
+              <span id="dcDropText">Seret PDF ke sini, atau</span>
+              <button class="pill-btn soft" id="dcPickBtn">Pilih berkas</button>
+            </div>
+            <div class="dc-files" id="dcFiles"></div>
+            <div class="dc-opts" id="dcOpts"></div>
+            <div class="dc-results" id="dcResults"></div>
+          </div>
+          <div class="dc-foot">
+            <span class="dc-status" id="dcStatus">Pilih alat, lalu berkas.</span>
+            <div class="spacer"></div>
+            <button class="pill-btn soft" id="dcClearBtn" style="display:none;">Kosongkan</button>
+            <button class="circle-btn" id="dcOpenBtn" title="Buka folder hasil" aria-label="Buka folder hasil">📁</button>
+            <button class="pill-btn accent-themed" id="dcRunBtn" disabled>Proses</button>
+          </div>
+        </div>
+
+        <!-- 9. PENGATURAN -->
+        <div class="hub-page parked" data-tab="settings" id="page-settings">
+          <div class="page-title-row">
+            <h2 class="page-title">Customize</h2>
+          </div>
+          <div class="scroll-area">
+            <!-- Tema Warna (Multi-select Widget, Outline, Body + Color Wheel) -->
+            <div class="card-box" style="display:flex;flex-direction:column;gap:10px;">
+              <div class="section-title">🎨 Tema warna</div>
+
+              <div class="theme-target-row" id="themeTargetRow">
+                <button class="theme-target-btn active" data-themetarget="widget" title="Pilih target warna Widget">
+                  <span class="tt-dot" id="ttDotWidget"></span>
+                  <span>Widget</span>
+                  <span class="tt-check">✓</span>
+                </button>
+                <button class="theme-target-btn" data-themetarget="robot" title="Pilih target warna Outline Kina">
+                  <span class="tt-dot" id="ttDotRobot"></span>
+                  <span>Outline</span>
+                  <span class="tt-check">✓</span>
+                </button>
+                <button class="theme-target-btn" data-themetarget="body" title="Pilih target warna Badan Kina">
+                  <span class="tt-dot" id="ttDotBody"></span>
+                  <span>Body</span>
+                  <span class="tt-check">✓</span>
+                </button>
+              </div>
+
+              <div class="color-wheel-panel swipe-block">
+                <div class="color-wheel-wrap">
+                  <canvas id="colorWheelCanvas" width="152" height="152"></canvas>
+                  <div class="color-wheel-cursor" id="colorWheelCursor"></div>
+                </div>
+                <div class="color-wheel-side">
+                  <div style="font-size:11px;color:var(--sub-text);">Kecerahan</div>
+                  <input type="range" id="colorWheelVal" min="12" max="100" value="100" style="width:100%;" />
+                  <div style="display:flex;align-items:center;gap:6px;margin-top:4px;">
+                    <span id="colorWheelPreview" style="width:22px;height:22px;border-radius:7px;border:1px solid rgba(255,255,255,0.2);flex-shrink:0;"></span>
+                    <input type="text" id="themeHexInput" placeholder="#0A84FF"
+                           style="width:100%;min-width:0;background:var(--row-hover);border:none;border-radius:7px;padding:4px 7px;color:#fff;font-family:monospace;font-size:11.5px;" />
+                  </div>
+                  <span class="pill-btn" style="pointer-events:none;font-size:11px;padding:4px 8px;text-align:center;margin-top:2px;">Contoh tombol</span>
+                </div>
+              </div>
+
+              <div id="rgbNote" class="rgb-note" hidden>
+                <span id="rgbNoteText"></span>
+                <button class="pill-btn soft" id="rgbNoteOff">Matikan</button>
+              </div>
+
+              <label style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;">
+                <span>🌈 Mode pelangi (RGB)</span><input type="checkbox" id="setRgbToggle" />
+              </label>
+              <div style="display:flex;gap:12px;font-size:11.5px;">
+                <label><input type="checkbox" data-rgbtarget="widget" /> Widget</label>
+                <label><input type="checkbox" data-rgbtarget="robot" /> Outline</label>
+                <label><input type="checkbox" data-rgbtarget="body" /> Body</label>
+              </div>
+              <div class="swipe-block">
+                <div style="font-size:11px;color:var(--sub-text);" id="rgbSpeedText"></div>
+                <input type="range" id="setRgbSpeed" min="2" max="30" style="width:100%;" />
+              </div>
+
+              <div style="display:flex;align-items:center;gap:8px;margin-top:2px;">
+                <span id="themeSaveStatus" style="font-size:11px;color:var(--mint);"></span>
+                <div class="spacer"></div>
+                <button class="pill-btn" id="setSaveColorBtn">Save</button>
+                <button class="pill-btn soft" id="setResetColorBtn">Reset</button>
+              </div>
+            </div>
+
+            <!-- Mode Karakter Maskot (Kina Neko / Custom Avatar) -->
+            <div class="card-box" style="display:flex;flex-direction:column;gap:8px;">
+              <div class="section-title">🐱 Mode Karakter Kina</div>
+              <div class="mode-segmented">
+                <button class="mode-seg-btn active" data-mascotmode="kina">Kina Neko</button>
+                <button class="mode-seg-btn" data-mascotmode="custom">Custom File</button>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span id="customMascotLabel" style="font-size:11px;color:var(--sub-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Mendukung PNG, GIF, WebP, APNG, WebM</span>
+                <button class="pill-btn soft" id="pickCustomMascotBtn" style="flex-shrink:0;">Pilih File…</button>
+              </div>
+            </div>
+
+            <!-- Tampilan Kina -->
+            <div class="card-box" style="display:flex;flex-direction:column;gap:8px;">
+              <div class="section-title">🐾 Tampilan Kina</div>
+              <label class="setting-row">
+                <span>Tampilkan Kina di layar</span>
+                <input type="checkbox" id="setMascotVisToggle" checked />
+              </label>
+              <label class="setting-row">
+                <span>Tampilkan Quick Slider di samping Kina</span>
+                <input type="checkbox" id="setQuickSlidersToggle" checked />
+              </label>
+              <div class="setting-row">
+                <span>Ukuran Kina</span>
+                <div class="mode-segmented" style="width:165px;height:26px;">
+                  <button class="mode-seg-btn" data-scale="0.8">Kecil</button>
+                  <button class="mode-seg-btn active" data-scale="1">Sedang</button>
+                  <button class="mode-seg-btn" data-scale="1.25">Besar</button>
+                </div>
+              </div>
+              <div class="setting-row" style="gap:10px;">
+                <span>Kecepatan animasi</span>
+                <div style="display:flex;align-items:center;gap:6px;width:165px;">
+                  <input type="range" id="setAnimSpeedSlider" min="40" max="160" step="5" value="85" style="flex:1;min-width:0;" />
+                  <span id="setAnimSpeedVal" style="font-size:11px;color:var(--sub-text);width:36px;text-align:right;font-variant-numeric:tabular-nums;">0.85x</span>
+                </div>
+              </div>
+              <label class="setting-row">
+                <span>Animasi liquid saat buka/tutup</span>
+                <input type="checkbox" id="setGenieToggle" checked />
+              </label>
+              <label class="setting-row" title="Makin cepat makin hemat RAM; buka pertama setelahnya menyiapkan animasi lagi">
+                <span>Lepas memori animasi setelah</span>
+                <select id="setGenieIdle" style="background:var(--row-hover);color:#fff;border:none;border-radius:7px;padding:3px 6px;">
+                  <option value="5">5 detik</option>
+                  <option value="30">30 detik</option>
+                  <option value="60">60 detik</option>
+                </select>
+              </label>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- PENGATURAN (umum; skrip tambahan dimuat malas oleh settings_pro.js) -->
+        <div class="hub-page parked" data-tab="prefs" id="page-prefs">
+          <div class="page-title-row">
+            <h2 class="page-title">Pengaturan</h2>
+          </div>
+          <div class="scroll-area">
+            <!-- Umum -->
+            <div class="card-box" style="display:flex;flex-direction:column;gap:8px;">
+              <div class="section-title">✨ Umum</div>
+              <label class="setting-row">
+                <span>Buka otomatis saat Windows menyala</span>
+                <input type="checkbox" id="setLoginToggle" />
+              </label>
+              <label class="setting-row">
+                <span>Tutup panel saat klik di luar</span>
+                <input type="checkbox" id="setAutoCloseToggle" checked />
+              </label>
+              <label class="setting-row" title="Tanpa GPU: memakai RAM lebih sedikit, panel terbuka tanpa animasi liquid">
+                <span>Mode hemat RAM</span>
+                <input type="checkbox" id="setLowRamToggle" />
+              </label>
+              <div id="lowRamNote" class="setting-row" hidden style="display:none;">
+                <span style="color:var(--sub-text);">Berlaku setelah dibuka ulang</span>
+                <button class="pill-btn" id="lowRamRestartBtn">Buka ulang</button>
+              </div>
+            </div>
+
+            <!-- Akun & Sinkronisasi -->
+            <div class="card-box" id="syncCard" style="display:flex;flex-direction:column;gap:8px;">
+              <div class="section-title">☁ Akun &amp; Sinkronisasi</div>
+              <div class="sync-who" id="syncWho"></div>
+              <div class="sync-note" id="syncNote"></div>
+              <div class="sync-btns">
+                <button class="pill-btn" id="syncMainBtn"></button>
+                <button class="pill-btn soft" id="syncOutBtn" hidden></button>
+              </div>
+            </div>
+
+            <!-- Pembaruan -->
+            <div class="card-box" style="display:flex;flex-direction:column;gap:8px;">
+              <div class="section-title">🔄 Pembaruan</div>
+              <div id="updStatusText" style="font-size:11.5px;color:var(--sub-text);line-height:1.35;">Cek versi terbaru.</div>
+              <div id="updSlowText" style="display:none;font-size:11.5px;color:#ff9f0a;line-height:1.35;">Jaringan lambat. Bisa juga unduh lewat Halaman Rilis.</div>
+              <label class="setting-row">
+                <span>Cek otomatis tiap hari</span>
+                <input type="checkbox" id="updAuto" />
+              </label>
+              <div style="display:flex;gap:8px;">
+                <button class="pill-btn soft" id="updCheckBtn" style="flex:1;">Cek Pembaruan</button>
+                <button class="pill-btn soft" id="updOpenBtn" style="flex:1;">Buka Halaman Rilis</button>
+              </div>
+            </div>
+
+            <!-- Privasi -->
+            <div class="card-box" style="display:flex;flex-direction:column;gap:8px;">
+              <div class="section-title">🛡 Privasi</div>
+              <div class="priv-note">Kina Pro tidak punya server milik pembuatnya dan tidak melacak pemakaian.</div>
+              <div class="priv-row"><span>💻</span><div>Di komputer ini<div class="priv-note">Tugas, catatan, berkas, pengaturan, Rak Paste, kunci Kode</div></div></div>
+              <div class="priv-row"><span>☁</span><div>Google Drive milik sendiri<div class="priv-note">Hanya kalau masuk dengan Google</div></div></div>
+              <div class="priv-row"><span>🌐</span><div>Layanan internet<div class="priv-note">Cuaca, kurs, musik, speed test, kalender daring, cek pembaruan. Layanan ini melihat alamat IP.</div></div></div>
+              <div class="priv-row"><span>⚠</span><div class="priv-note">Data di komputer ini tidak dienkripsi, kecuali izin login Google dan kunci Kode.</div></div>
+              <div style="display:flex;gap:8px;">
+                <button class="pill-btn soft" id="privPolicyBtn" style="flex:1;">Kebijakan lengkap</button>
+                <button class="pill-btn soft" id="privCodeBtn" style="flex:1;">Lihat kode</button>
+              </div>
+            </div>
+
+            <!-- Cuaca -->
+            <div class="card-box" style="display:flex;flex-direction:column;gap:8px;">
+              <div class="section-title" style="color:var(--mint);">⛅ Cuaca</div>
+              <div class="kp-kv"><span>Lokasi sekarang</span><span id="wxCurName" style="font-weight:600;">Jakarta</span></div>
+              <label class="setting-row">
+                <span>Ikuti lokasi saya (GPS)</span>
+                <input type="checkbox" id="wxGpsToggle" />
+              </label>
+              <div class="input-field">
+                <span>🔍</span>
+                <input type="text" id="wxSearchInput" placeholder="Cari kota, mis. Bandung" />
+              </div>
+              <div id="wxResults" class="wx-results"></div>
+              <div class="kp-row">
+                <button class="pill-btn soft" id="wxUseGpsBtn">📍 Gunakan lokasi saya</button>
+              </div>
+              <div id="wxSavedWrap" hidden>
+                <div class="kp-note" style="margin-bottom:5px;">Lokasi tersimpan</div>
+                <div id="wxSaved" class="wx-chips"></div>
+              </div>
+              <div class="kp-note" id="wxSetNote">Cuaca dari Open-Meteo, diperbarui tiap 30 menit.</div>
+            </div>
+
+            <!-- Peringatan -->
+            <div class="card-box" style="display:flex;flex-direction:column;gap:8px;">
+              <div class="section-title">🔔 Peringatan</div>
+              <label class="setting-row"><span>Pengingat tugas</span><input type="checkbox" id="alTask" checked /></label>
+              <label class="setting-row"><span>Disk hampir penuh, sisa &lt; <input type="number" id="alDiskPct" min="2" max="50" value="10" style="width:56px;background:var(--row-hover);color:#fff;border:none;border-radius:6px;padding:3px 6px;" /> %</span><input type="checkbox" id="alDisk" checked /></label>
+              <label class="setting-row"><span>RAM penuh, &gt; <input type="number" id="alRamPct" min="50" max="99" value="90" style="width:56px;background:var(--row-hover);color:#fff;border:none;border-radius:6px;padding:3px 6px;" /> % selama <input type="number" id="alRamMin" min="1" max="60" value="3" style="width:56px;background:var(--row-hover);color:#fff;border:none;border-radius:6px;padding:3px 6px;" /> mnt</span><input type="checkbox" id="alRam" checked /></label>
+              <label class="setting-row"><span>Kesehatan disk memburuk (dari Windows)</span><input type="checkbox" id="alHealth" checked /></label>
+              <label class="setting-row"><span>Kina bereaksi di maskot saat ada peringatan</span><input type="checkbox" id="alMascot" checked /></label>
+              <div class="section-title" style="margin:6px 0 0;">🪟 Notifikasi Windows</div>
+              <label class="setting-row"><span>Kirim hanya saat kritis</span><input type="checkbox" id="alWin" /></label>
+              <div class="setting-row"><span>Kritis: disk sisa &lt; <input type="number" id="alDiskCrit" min="1" max="30" value="5" style="width:56px;background:var(--row-hover);color:#fff;border:none;border-radius:6px;padding:3px 6px;" /> %, RAM &gt; <input type="number" id="alRamCrit" min="60" max="100" value="95" style="width:56px;background:var(--row-hover);color:#fff;border:none;border-radius:6px;padding:3px 6px;" /> %</span></div>
+              <div class="setting-row"><span>Jeda ulang notifikasi <input type="number" id="alWinGapMin" min="5" max="1440" value="60" style="width:56px;background:var(--row-hover);color:#fff;border:none;border-radius:6px;padding:3px 6px;" /> menit</span></div>
+              <div class="setting-row"><span>Maksimal <input type="number" id="alWinMaxDay" min="1" max="50" value="3" style="width:56px;background:var(--row-hover);color:#fff;border:none;border-radius:6px;padding:3px 6px;" /> notifikasi per hari</span></div>
+              <label class="setting-row"><span>Pengingat tugas juga lewat notifikasi Windows</span><input type="checkbox" id="alWinTask" checked /></label>
+              <div class="section-title" style="margin:6px 0 0;">⏱️ Interval</div>
+              <div class="setting-row"><span>Jeda ulang di maskot, disk <input type="number" id="alDiskGapH" min="1" max="168" value="12" style="width:56px;background:var(--row-hover);color:#fff;border:none;border-radius:6px;padding:3px 6px;" /> jam</span></div>
+              <div class="setting-row"><span>Jeda ulang di maskot, RAM <input type="number" id="alRamGapMin" min="5" max="720" value="30" style="width:56px;background:var(--row-hover);color:#fff;border:none;border-radius:6px;padding:3px 6px;" /> menit</span></div>
+              <div class="setting-row"><span>Periksa disk dan RAM tiap <input type="number" id="alCheckMin" min="1" max="30" value="2" style="width:56px;background:var(--row-hover);color:#fff;border:none;border-radius:6px;padding:3px 6px;" /> menit</span></div>
+              <div class="kp-note">Bawaan: notifikasi Windows mati. Peringatan biasa hanya di maskot dan banner tab Sistem. Notifikasi Windows tidak pernah lebih sering dari jeda dan batas harian di atas.</div>
+            </div>
+
+            <!-- Jembatan AI (Claude Code) -->
+            <div class="card-box" id="kpBridgeCard" style="display:flex;flex-direction:column;gap:8px;">
+              <div class="section-title" style="margin:0;">🔌 Jembatan AI</div>
+              <label class="setting-row">
+                <span>Reaksi saat Claude bekerja</span>
+                <input type="checkbox" id="setAgyToggle" checked />
+              </label>
+              <div class="kp-kv"><span>Claude Code</span><span id="kpClaudeState">memeriksa…</span></div>
+              <div class="kp-note" id="kpClaudeNote">Termasuk tab Code di aplikasi desktop Claude. Salin pengaturan, lalu tempel ke <code>~\.claude\settings.json</code> (gabungkan dengan bagian "hooks" yang ada), lalu mulai sesi baru.</div>
+              <div class="kp-row">
+                <button class="pill-btn soft" id="kpCopyClaude">Salin pengaturan hook</button>
+                <button class="pill-btn danger-outline" id="kpRegenToken">Buat ulang token</button>
+              </div>
+              <div class="kp-note">Hanya program di PC ini yang diterima, dan wajib membawa token. Chat biasa di Claude tidak punya hook, jadi tidak didukung.</div>
+              <div class="kp-note kp-err" id="kpBridgeNote" hidden></div>
+            </div>
+
+            <!-- Data & Cadangan -->
+            <div class="card-box" style="display:flex;flex-direction:column;gap:8px;">
+              <div class="section-title" style="margin:0;">💾 Data &amp; Cadangan</div>
+              <div class="kp-note">Cadangan harian otomatis selama 7 hari, termasuk gambar Rak dan karakter. Ekspor membuat satu berkas yang bisa dibawa ke PC lain.</div>
+              <div class="kp-row">
+                <button class="pill-btn soft" id="kpExport">Ekspor semua data</button>
+                <button class="pill-btn soft" id="kpImport">Impor data</button>
+              </div>
+              <div class="kp-row" style="align-items:center;">
+                <select id="kpBackupSelect" class="kp-select"></select>
+                <button class="pill-btn soft" id="kpRestore" style="flex:0 0 auto;">Pulihkan</button>
+              </div>
+              <div class="kp-note" id="kpDataStatus">Impor dan pemulihan membuat salinan pengaman dulu, lalu Kina Pro restart.</div>
+            </div>
+
+            <!-- Diagnostik -->
+            <div class="card-box" style="display:flex;flex-direction:column;gap:8px;">
+              <div class="section-title" style="margin:0;">🩺 Diagnostik</div>
+              <div class="kp-kv"><span>Memori Kina Pro</span><span id="kpMem">-</span></div>
+              <div class="kp-kv"><span>CPU saat ini</span><span id="kpCpu">-</span></div>
+              <div class="kp-row">
+                <button class="pill-btn soft" id="kpDiagRefresh">Segarkan</button>
+                <button class="pill-btn soft" id="kpLogToggle">Lihat log</button>
+                <button class="pill-btn soft" id="kpLogFolder">Folder log</button>
+              </div>
+              <pre class="kp-log" id="kpLogView" hidden></pre>
+              <div class="kp-row" id="kpLogActions" hidden>
+                <button class="pill-btn soft" id="kpLogCopy">Salin log</button>
+              </div>
+            </div>
+
+            <!-- Pintasan -->
+            <div class="card-box" style="display:flex;flex-direction:column;gap:6px;font-size:11.5px;">
+              <div class="section-title">⌨ Pintasan</div>
+              <div><kbd style="background:var(--row-hover);padding:2px 6px;border-radius:5px;">Ctrl+Alt+P</kbd> <span style="color:var(--sub-text);">Buka / bangunkan Kina dari mana saja</span></div>
+              <div><kbd style="background:var(--row-hover);padding:2px 6px;border-radius:5px;">Alt+← / →</kbd> <span style="color:var(--sub-text);">Pindah halaman widget</span></div>
+              <div><kbd style="background:var(--row-hover);padding:2px 6px;border-radius:5px;">Esc</kbd> <span style="color:var(--sub-text);">Tutup panel</span></div>
+              <div><kbd style="background:var(--row-hover);padding:2px 6px;border-radius:5px;">Klik kanan Kina</kbd> <span style="color:var(--sub-text);">Menu cepat</span></div>
+            </div>
+
+            <button class="pill-btn night-sky" id="sleepAppBtn" style="width:100%;padding:9px;" title="Kina memakai topi tidur & tetap di layar (Hemat Daya), klik Kina atau Ctrl+Alt+P untuk membangunkan">🌙 Tidurkan Kina (Pakai Topi Tidur &amp; Hemat Daya)</button>
+            <button class="pill-btn accent-themed" id="quitAppBtn" style="width:100%;padding:9px;" title="Kina membanting granat asap kartun & menutup proses sepenuhnya">💥 Tutup Proses Kina Sepenuhnya</button>
+            <button class="pill-btn danger-filled" id="uninstallAppBtn" style="width:100%;padding:9px;" title="Copot pemasangan Kina beserta seluruh foldernya dari komputer">🗑️ Uninstall Kina</button>
+            <div style="text-align:center;font-size:10.5px;color:var(--sub-text);padding-bottom:4px;">Kina Pro v1.5.0 · berjalan lokal di Windows kamu</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FOOTER: Panah + Titik Halaman -->
+      <div class="pager-footer">
+        <button id="prevPageBtn" class="circle-btn" title="Sebelumnya (Alt+←)">←</button>
+        <div id="pagerDots" class="pager-dots"></div>
+        <button id="nextPageBtn" class="circle-btn" title="Berikutnya (Alt+→)">→</button>
+      </div>
+
+    </div>
+
+    <!-- Quick Slider Capsule (Brightness & Volume di samping Kina) -->
+    <div id="quickCapsule" class="quick-capsule hidden swipe-block" aria-label="Kontrol Cepat Kecerahan & Volume">
+      <div class="qc-col">
+        <div class="qc-track" id="qcBriTrack" role="slider" aria-label="Kecerahan" aria-valuemin="5" aria-valuemax="100" aria-valuenow="80">
+          <div class="qc-fill qc-fill-bri" id="qcBriFill"></div>
+          <span class="qc-pct" id="qcBriPct">80</span>
+        </div>
+        <div class="qc-icon" id="qcBriIcon" title="Kecerahan Layar">☀️</div>
+      </div>
+      <div class="qc-col">
+        <div class="qc-track" id="qcVolTrack" role="slider" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <div class="qc-fill qc-fill-vol" id="qcVolFill"></div>
+          <span class="qc-pct" id="qcVolPct">50</span>
+        </div>
+        <div class="qc-icon qc-icon-btn" id="qcVolIcon" title="Klik untuk Bisu / Nyalakan Suara">🔊</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio_dsp.js"></script>
+  <script src="nlp_calc.js"></script>
+  <script src="rgb.js"></script>
+  <script src="lazy.js"></script>
+  <script src="app.js"></script>
+  <script src="net_ui.js"></script>
+  <script src="paste_ui.js"></script>
+  <script src="kode_ui.js"></script>
+  <script src="upd_peek.js"></script>
+</body>
+</html>

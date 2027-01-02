@@ -1,0 +1,23 @@
+{
+  "name": "kina-pet-pro",
+  "productName": "Kina Pro",
+  "version": "1.5.0",
+  "description": "Kina Pro — Desktop Pet, Dokumen & Produktivitas untuk Windows",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [
+    "kina",
+    "kina-pet-pro",
+    "productivity",
+    "desktop-pet",
+    "widget"
+  ],
+  "author": "sikoteng1",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "rcedit": "^5.0.2"
+  }
+}

@@ -98,4 +98,32 @@ Mulai v1.2.4 ada pilihan **Mode hemat RAM** di Pengaturan, bagian Umum: Kina ber
 
 Data tersimpan di `%APPDATA%\KinaProData`. **Ekspor semua data** bisa menyertakan folder `Results` (menjadi `.zip`); saat impor, Anda memilih tempat menaruhnya. Cadangan harian otomatis belum mencakup `Results`. Fitur seperti cuaca, kurs, kalender daring, dan cek pembaruan memerlukan internet.
 
-Kode sumber tidak dipublikasikan di repositori ini.
+## Kode sumber
+Mulai v1.5.0 kode sumbernya ada di repositori ini: aplikasi Electron 33 dengan JavaScript biasa, tanpa langkah kompilasi.
+
+```
+npm ci
+npm start
+```
+
+- Data: `%APPDATA%\KinaProData` (ganti dengan env `KINAPRO_DATA`).
+- Masuk dengan Google butuh OAuth client milik sendiri di `src/google_client.json`. Berkas itu tidak ikut di repositori; tanpa berkas itu fiturnya tidak aktif.
+
+| Berkas | Peran |
+|---|---|
+| `src/main.js` | Proses utama, jendela, tray, IPC, jembatan AI, update |
+| `src/app.js`, `hub.html` | Panel dan tab |
+| `src/mascot.*`, `mascot_docs.*` | Maskot dan animasi dokumen |
+| `src/docs.js`, `pdf_worker.js`, `raster.*` | Alat dokumen |
+| `src/kode_*.js`, `hello.js` | Halaman Kode dan Windows Hello |
+| `src/paste_*.js` | Rak Paste |
+| `src/updater.js`, `update_key.js` | Unduh dan verifikasi update |
+| `build/` | Merakit dan menandatangani installer |
+
+Installer dibuat dengan `node build/make-installer.js` (perlu [Inno Setup 6](https://jrsoftware.org/isinfo.php)).
+
+### Membuat versi sendiri
+Ganti nama, maskot, dan ikon (lihat di bawah). Ganti juga alamat rilis di `src/main.js` dan `src/updater.js`, serta kunci publik di `src/update_key.js` (buat dengan `node build/keygen.js`). Tanpa itu, versi Anda akan menawarkan update resmi Kina Pro.
+
+## Lisensi
+Kode memakai lisensi [MIT](LICENSE). **Maskot Kina Neko dan nama "Kina" dalam segala bentuk tidak termasuk**, lihat [MASKOT-DAN-NAMA.md](MASKOT-DAN-NAMA.md). Pustaka di `src/vendor` mengikuti lisensinya masing-masing.

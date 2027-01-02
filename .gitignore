@@ -1,2 +1,23 @@
+node_modules/
+dist/
+out/
 *.exe
+# qpdf bagian dari program (fitur PDF), jadi harus ikut
+!src/vendor/qpdf/qpdf.exe
+*.log
+.DS_Store
+KinaProData/
+*.local.bat
+# kunci pribadi tanda tangan update tidak boleh masuk repo
+*.key
+KinaPro-Keys/
 
+# materi portfolio pribadi (sampul, mockup) tidak ikut repo
+portfolio/
+
+# contoh dokumen asli dan backup kode rahasia, tidak boleh masuk repo
+sample/
+authenticator*.txt
+
+# identitas aplikasi di Google Cloud, diisi sendiri di tiap PC pembuat
+src/google_client.json

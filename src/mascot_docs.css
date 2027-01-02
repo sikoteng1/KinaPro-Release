@@ -1,0 +1,111 @@
+/* Maskot dan berkas dokumen (PDF, gambar, Office).
+   Diseret : dua tangan terangkat, mata ∩ ∩, melompat kecil; mulut tetap biasa.
+   Dilepas : Kina memegang berkas (kartu), mulut baru melebar tipis (segaris) saat berkas didekatkan,
+             berkas masuk ke mulut, gulp. Sekali jalan sekitar 2 detik, tanpa diulang.
+   Selesai : visor menampilkan ekstensi berkas sebentar, lalu kembali biasa.
+   Kecepatan dikunci 0.95x, tidak mengikuti slider kecepatan animasi. */
+
+#mouthWide, #visorExtG, #feedCard { display: none; }
+
+/* Peralihan halus tangan dan lompatan tiap pergantian keadaan */
+#stage.doc-smooth #pawLeft, #stage.doc-smooth #pawRight { transition: transform 0.3s cubic-bezier(0.3, 1.3, 0.5, 1); }
+#jumpLayer.doc-releasing { transition: transform 0.35s cubic-bezier(0.25, 0.9, 0.35, 1); }
+
+/* Saat file diseret, browser melepas :hover sehingga maskot menciut mendadak; ukuran 1.06 dipertahankan */
+#stage.doc-waiting #hoverLayer, #stage.doc-eating #hoverLayer, #stage.doc-shown #hoverLayer, #stage.doc-spit #hoverLayer { transform: scale(1.06); }
+
+/* 1. Diseret: dua tangan terangkat, lompat kecil */
+#stage.doc-waiting #pawLeft  { transform: translate(-17px, -32px) rotate(-30deg) !important; }
+#stage.doc-waiting #pawRight { transform: translate(17px, -32px) rotate(30deg) !important; }
+#stage.doc-waiting #jumpLayer { animation: docHop calc(0.7s / 0.95) ease-in-out infinite alternate; }
+@keyframes docHop { 0% { transform: translateY(-1px); } 100% { transform: translateY(-5px); } }
+
+/* 2. Makan (sekali jalan, 2 detik): tangan turun memegang berkas, berkas naik ke mulut dan masuk */
+#stage.doc-eating { --eat: calc(2s / 0.95); } /* kecepatan dikunci, tidak mengikuti slider */
+#stage.doc-eating #feedCard { display: block; animation: docCard var(--eat) cubic-bezier(0.4, 0, 0.3, 1) forwards; }
+#stage.doc-eating #mouthPath { animation: docMouthHide var(--eat) steps(1, end) forwards; }
+#stage.doc-eating #mouthWide { display: block; animation: docMouthWide var(--eat) ease-in-out forwards; transform-box: fill-box; transform-origin: 50% 50%; }
+#stage.doc-eating #squishLayer { animation: docGulp var(--eat) ease-in-out forwards; }
+#stage.doc-eating #pawLeft  { animation: docPawL var(--eat) ease-in-out forwards !important; }
+#stage.doc-eating #pawRight { animation: docPawR var(--eat) ease-in-out forwards !important; }
+
+/* Berkas muncul di antara kedua tangan, naik ke mulut (jeda sebentar), lalu masuk habis */
+@keyframes docCard {
+  0%   { opacity: 0; transform: translateY(16px); }
+  14%  { opacity: 1; transform: translateY(0); }
+  30%  { transform: translateY(-6px); }
+  44%  { transform: translateY(-17px); }
+  54%  { transform: translateY(-17px); }
+  86%  { transform: translateY(-50px); }
+  100% { transform: translateY(-50px); opacity: 1; }
+}
+/* Mulut biasa hilang hanya selama mulut lebar tampil */
+@keyframes docMouthHide { 0%, 36% { opacity: 1; } 37%, 90% { opacity: 0; } 91%, 100% { opacity: 1; } }
+/* Mulut melebar tipis hanya setelah berkas dipegang dan didekatkan, mengunyah kecil, lalu menutup */
+@keyframes docMouthWide {
+  0%, 36% { opacity: 0; transform: scaleY(0.4); }
+  40%     { opacity: 1; transform: scaleY(1); }
+  54%     { transform: scaleY(0.8); }
+  62%     { transform: scaleY(1); }
+  74%     { transform: scaleY(0.8); }
+  86%     { transform: scaleY(1); }
+  90%     { opacity: 1; transform: scaleY(0.5); }
+  92%, 100% { opacity: 0; transform: scaleY(0.3); }
+}
+@keyframes docGulp {
+  0%, 88% { transform: scale(1, 1); }
+  93%     { transform: scale(0.95, 1.07); }
+  100%    { transform: scale(1, 1); }
+}
+@keyframes docPawL {
+  0%   { transform: translate(-17px, -32px) rotate(-30deg); }
+  16%  { transform: translate(3px, 3px) rotate(0deg); }
+  40%  { transform: translate(5px, -2px); }
+  54%  { transform: translate(5px, -2px); }
+  86%  { transform: translate(4px, -4px); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes docPawR {
+  0%   { transform: translate(17px, -32px) rotate(30deg); }
+  16%  { transform: translate(-3px, 3px) rotate(0deg); }
+  40%  { transform: translate(-5px, -2px); }
+  54%  { transform: translate(-5px, -2px); }
+  86%  { transform: translate(-4px, -4px); }
+  100% { transform: translate(0, 0); }
+}
+/* bila mulai dari posisi diam (tugas dimulai dari tab, bukan diseret), tangan naik sedikit dulu */
+#stage.doc-eating.doc-cold #pawLeft  { animation-name: docPawLCold !important; }
+#stage.doc-eating.doc-cold #pawRight { animation-name: docPawRCold !important; }
+@keyframes docPawLCold { 0% { transform: translate(0, 0); } 16% { transform: translate(3px, 3px); } 40%, 54% { transform: translate(5px, -2px); } 86% { transform: translate(4px, -4px); } 100% { transform: translate(0, 0); } }
+@keyframes docPawRCold { 0% { transform: translate(0, 0); } 16% { transform: translate(-3px, 3px); } 40%, 54% { transform: translate(-5px, -2px); } 86% { transform: translate(-4px, -4px); } 100% { transform: translate(0, 0); } }
+
+/* 3. Selesai makan: visor menampilkan ekstensi berkas (mata disembunyikan) */
+#stage.doc-shown #visorExtG { display: block; }
+#stage.doc-shown #eyesNormal, #stage.doc-shown #eyesExpressive { display: none !important; }
+#stage.doc-shown #visorExt { animation: docExtIn 0.25s ease-out; }
+@keyframes docExtIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* 4. Hasil keluar: berkas meluncur turun dari mulut ke antara kedua tangan */
+#stage.doc-spit #feedCard { display: block; animation: docSpit 1.2s cubic-bezier(0.34, 1.25, 0.6, 1) both; }
+#stage.doc-spit #mouthPath { animation: docSpitHide 1.35s steps(1, end) both; }
+#stage.doc-spit #mouthWide { display: block; animation: docSpitMouth 1.35s ease-in-out both; transform-box: fill-box; transform-origin: 50% 50%; }
+#stage.doc-spit #pawLeft  { animation: none !important; transform: translate(5px, -2px) !important; }
+#stage.doc-spit #pawRight { animation: none !important; transform: translate(-5px, -2px) !important; }
+/* berhenti di -18px supaya kartu tidak tertutup label "siap" di bawah maskot */
+@keyframes docSpit { 0%, 10% { transform: translateY(-50px); } 100% { transform: translateY(-18px); } }
+@keyframes docSpitHide { 0%, 85% { opacity: 0; } 86%, 100% { opacity: 1; } }
+@keyframes docSpitMouth { 0% { opacity: 1; transform: scaleY(0.6); } 20%, 75% { opacity: 1; transform: scaleY(1); } 90%, 100% { opacity: 0; transform: scaleY(0.3); } }
+
+/* 5. SCAN: garis hijau naik turun di visor */
+#stage.doc-scan #sysScanLine { display: block !important; animation: docBeam 0.9s ease-in-out infinite alternate; }
+@keyframes docBeam { from { transform: translateY(0); } to { transform: translateY(19px); } }
+
+/* Proses berjalan: jenis berkas berdenyut di visor, tiga titik di atas kepala */
+#docDots { position: absolute; left: 50%; top: 30px; display: none; gap: 5px; transform: translateX(-50%); pointer-events: none; }
+#stage.doc-working #docDots { display: flex; }
+#docDots i { width: 5px; height: 5px; border-radius: 50%; background: var(--robot-light, #7AE8F8); animation: docDot 0.9s ease-in-out infinite; }
+#docDots i:nth-child(2) { animation-delay: 0.15s; }
+#docDots i:nth-child(3) { animation-delay: 0.3s; }
+#stage.doc-shown.doc-working #visorExt { animation: docExtWork 0.9s ease-in-out infinite; }
+@keyframes docDot { 0%, 100% { transform: translateY(0); opacity: 0.35; } 50% { transform: translateY(-4px); opacity: 1; } }
+@keyframes docExtWork { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
